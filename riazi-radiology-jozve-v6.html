@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جزوه ریاضی عمومی – تکنولوژی پرتوشناسی (رادیولوژی) – ویرایش ۶</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{tags:'ams',inlineMath:[['$','$']],displayMath:[['$$','$$']]},chtml:{displayAlign:'center'}};</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#fff;--fg:#1d2430;--ac:#0b6e99;--box:#eef6fa;--ex:#f3f9ee;--ep:#fff6e8;--wr:#fdeeee;--bd:#cfd8de;--mut:#5b6672}
+@media(prefers-color-scheme:dark){:root{--bg:#161b22;--fg:#e6edf3;--ac:#5cb8e0;--box:#1b2833;--ex:#1c2a1d;--ep:#2e2517;--wr:#33201f;--bd:#30363d;--mut:#9aa7b4}}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--fg);line-height:2.1;max-width:900px;margin:auto;padding:16px 18px 60px;font-size:16.5px;counter-reset:ex fig}
+p{margin:.7em 0;text-align:justify}
+h1{text-align:center;color:var(--ac);line-height:1.6}
+h2{color:var(--ac);border-bottom:3px solid var(--ac);padding-bottom:6px;margin-top:56px;font-size:1.55em}
+h3{color:var(--ac);margin-top:30px;font-size:1.2em}
+.cover{background:var(--box);border-radius:14px;padding:18px 22px;text-align:center;margin-bottom:20px}
+.cover .who{font-size:1.1em;line-height:2}
+nav{background:var(--box);border-radius:10px;padding:10px 22px}nav ol{margin:4px 0;padding-right:20px}nav a{color:var(--ac);text-decoration:none}
+.df,.th,.nt,.wr,.ex,.pr{border-radius:10px;padding:6px 18px;margin:18px 0;border-right:6px solid var(--ac);background:var(--box)}
+.df::before,.th::before,.nt::before,.wr::before,.ex::before,.pr>b:first-child{display:block;font-weight:700;color:var(--ac);margin-top:4px}
+.df::before{content:"تعریف"}.th::before{content:"قانون / قضیه"}.nt::before{content:"نکته"}
+.wr{background:var(--wr);border-color:#d9534f}.wr::before{content:"اشتباه رایج";color:#d9534f}
+.ex{background:var(--ex);border-color:#5a9a3c;counter-increment:ex}.ex::before{content:"مثال " counter(ex,persian);color:#3c7a22}
+.pr{background:var(--ep);border-color:#d98a1c}.pr>b:first-child{color:#c47a10}
+.sol{border-top:1px dashed var(--bd);margin-top:8px;padding-top:4px}.sol::before{content:"حل: ";font-weight:700}
+ol.exl{list-style:persian;padding-right:28px}ol.exl li{margin:6px 0}
+details{background:var(--box);border-radius:10px;padding:6px 16px;margin:14px 0}summary{cursor:pointer;font-weight:700;color:var(--ac)}
+figure{margin:24px auto;text-align:center}figcaption{counter-increment:fig;color:var(--mut);font-size:.92em;margin-top:2px}
+figcaption::before{content:"شکل " counter(fig,persian) ": ";font-weight:700}
+svg{max-width:100%;height:auto;direction:ltr;font-family:inherit}svg .g{stroke:var(--bd);stroke-width:.7}svg .ax{stroke:var(--fg);stroke-width:1.3}
+svg .tk{font-size:10.5px;fill:var(--mut)}svg .lb{font-size:12.5px;font-weight:500}svg .cv{fill:none;stroke-width:2.4}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;direction:ltr;margin:.9em 0!important}
+table{border-collapse:collapse;margin:14px auto;width:100%}td,th{border:1px solid var(--bd);padding:3px 10px;text-align:center}th{background:var(--box)}
+@media print{body{max-width:none;font-size:14px}details{display:block}h2{page-break-before:always}nav{display:none}}
+
+:root{--ac:#0a6c8f;--hi:#f2b705}
+@media(prefers-color-scheme:dark){:root{--ac:#62c6e8}}
+body{font-size:17px}
+.cover{background:radial-gradient(circle at 50% -10%,#1d5a78,#081a2b 70%);color:#eaf6ff;padding:34px 22px;border:1px solid #2b5d7a}
+.cover h1{color:#fff;font-size:2.3em;font-weight:800;margin:.2em 0}.cover h1 small{font-size:.5em;color:#9fdcf5;font-weight:500}
+.cover p{color:#b7cfdd!important}.cover svg{width:74px}
+nav ol{columns:2 240px}
+h2{border:0;background:var(--box);border-radius:14px;padding:10px 20px;border-right:10px solid var(--hi);font-weight:800}
+.df,.th,.nt,.wr,.ex,.pr,details{border-radius:14px}
+.hook{margin:14px 0;padding:8px 18px;border:2px dashed var(--hi);border-radius:14px}
+.hook b{display:block;color:var(--ac)}
+.ex>div:first-child{font-weight:500}
+#bar{position:fixed;top:0;right:0;height:4px;width:0;background:var(--hi);z-index:9}
+#up{position:fixed;bottom:14px;left:14px;background:var(--ac);color:var(--bg);border-radius:30px;padding:2px 16px;text-decoration:none;font-size:.85em}
+.lab{background:var(--box);border-radius:14px;padding:12px 20px}.lab input{width:100%;accent-color:var(--hi)}
+.lab output{display:block;font-size:1.5em;font-weight:800;color:var(--ac);text-align:center}
+.q button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:2px 14px;margin:3px;cursor:pointer}
+.q button.ok{background:#2e7d46;color:#fff}.q button.no{background:#b23b37;color:#fff}
+.tw{overflow-x:auto}
+@media print{#bar,#up,.lab,#quiz{display:none}.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+mjx-container[display=true]{max-width:100%;min-width:0!important}
+mjx-container:not([display=true]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.df,.th,td{min-width:0;overflow-wrap:anywhere}td{padding:3px 5px}
+.tb{font:inherit;font-size:.88em;background:var(--ac);color:var(--bg);border:0;border-radius:20px;padding:3px 16px;margin:0 0 8px 8px;cursor:pointer}
+dialog{width:min(1000px,94vw);height:90vh;max-height:90vh;padding:0;border:2px solid var(--ac);border-radius:16px;background:var(--bg);color:var(--fg)}
+#tools{position:sticky;top:0;z-index:3;background:var(--box);padding:6px;display:flex;flex-wrap:wrap;gap:6px}
+#tools button{font:inherit;font-size:.85em;cursor:pointer;border-radius:8px}#tools button.on{background:var(--hi);color:#000}
+#board{position:relative;padding:10px 24px 40px;min-height:75%}
+#f{font-size:1.5em;direction:ltr}.p{cursor:pointer;border-radius:4px}
+.p.on,#parts button.on{background:#f2b70566}
+#parts button{font:inherit;color:inherit;background:var(--box);border:1px solid var(--bd);border-radius:10px;margin:3px;cursor:pointer}
+#why{min-height:2em;text-align:center;font-weight:700;color:var(--ac)}
+#cv{position:absolute;inset:0;pointer-events:none;touch-action:none}#cv.on{pointer-events:auto;cursor:crosshair}
+@media print{.tb,dialog{display:none}}
+mjx-container{unicode-bidi:isolate;direction:ltr}mjx-container:not([display=true]){direction:ltr;display:inline-block;white-space:nowrap;vertical-align:middle}
+svg{touch-action:pan-y}.lab{margin:18px 0}.lab label{display:block;margin:6px 0}.lab .inf{margin:6px 0 0;text-align:center;font-weight:700;color:var(--ac)}
+#refs ol,#refs ul{padding-inline-start:26px}.en{direction:ltr;text-align:left}
+.sol ol{margin:4px 0;padding-right:26px}.sol table{margin:10px auto}.nt ul{margin:4px 0;padding-right:22px}
+
+/* ===== نسخهٔ مطالعهٔ بهبودیافته ===== */
+:root{--paper:#fff;--panel:#f4f8fb;--ink:#172635;--muted:#617181;--line:#dce5eb;--accent:#126b8c;--gold:#e8b323;--shadow:0 8px 28px rgba(20,55,75,.08)}
+html{scroll-padding-top:92px}
+body{max-width:1020px;padding:22px 24px 90px;color:var(--ink);background:var(--paper);font-size:17px;line-height:2.05}
+body.night{--paper:#111a23;--panel:#1b2935;--ink:#e7eef4;--muted:#a8bac8;--line:#334553;--accent:#70c9e8;--box:#1b2935;--ex:#1d3028;--ep:#352d1c;--wr:#382423;background:var(--paper);color:var(--ink)}
+#readerbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-22px -24px 20px;padding:9px 18px;background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+#readerbar .brand{font-weight:800;color:var(--accent);margin-left:auto}
+#readerbar button,#readerbar input{font:inherit;font-size:.82em;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);padding:5px 10px}
+#readerbar button{cursor:pointer}
+#readerbar button:hover,#readerbar button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#readerbar input{width:min(230px,42vw)}
+#searchStatus{font-size:.75em;color:var(--muted)}
+.cover{box-shadow:var(--shadow);padding:42px 24px;border-radius:20px;margin-bottom:22px}
+.cover .who{font-size:1.05em}
+.cover p{line-height:1.9}
+nav#toc{padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin:24px 0 38px}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:1.12em}
+.toc-head a{font-size:.78em;color:var(--accent)}
+.toc-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:.78em;margin:6px 0 12px}
+.toc-tools button{font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--accent);padding:3px 10px;border-radius:8px;cursor:pointer}
+.toc-list{columns:2 310px;column-gap:28px;padding:0 22px 0 0;margin:10px 0 0}
+.toc-list li{list-style:none;break-inside:avoid;margin:5px 0}
+.toc-list a{display:flex;align-items:center;gap:10px;padding:6px 8px;text-decoration:none;color:var(--ink);border-radius:9px}
+.toc-list a:hover,.toc-list a:focus-visible{background:var(--paper);color:var(--accent);outline:1px solid var(--line)}
+.toc-no{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:var(--paper);color:var(--accent);font-weight:800;font-size:.85em}
+nav#toc.collapsed .toc-list{display:none}
+h2{scroll-margin-top:90px;margin:48px 0 18px;padding:12px 18px;background:var(--panel);border-right:6px solid var(--gold);border-radius:12px;font-size:1.45em;line-height:1.7}
+h3{margin:30px 0 10px;line-height:1.7}
+p{line-height:2.15}
+.hook{background:var(--panel);border:1px solid var(--line);border-right:5px solid var(--gold);padding:14px 18px;line-height:2;border-radius:12px}
+.hook b{display:block;color:var(--accent);margin-top:4px}
+.df,.th,.nt,.wr,.ex,.pr,details{box-shadow:0 2px 10px rgba(20,55,75,.035)}
+details{border:1px solid var(--line);padding:10px 16px}
+summary{padding:4px 0}
+figure{padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+table{font-size:.94em}
+th{font-weight:800}
+#up{z-index:18;box-shadow:var(--shadow);bottom:18px;left:18px;padding:6px 16px}
+mark.search-hit{background:#ffe28a;color:#332600;border-radius:3px;padding:0 2px}
+.search-hidden{display:none!important}
+@media(max-width:640px){
+ body{padding:12px 12px 76px;font-size:16px}
+ #readerbar{margin:-12px -12px 16px;padding:8px 10px;gap:5px}
+ #readerbar .brand{width:100%;margin:0}
+ #readerbar input{flex:1;min-width:110px}
+ .cover{padding:28px 15px}
+ .cover h1{font-size:1.8em}
+ nav#toc{padding:14px}
+ .toc-list{columns:1}
+ h2{font-size:1.25em;margin-top:34px}
+ .df,.th,.nt,.wr,.ex,.pr{padding:8px 12px}
+}
+@media print{
+ #readerbar,#up,.toc-tools button{display:none!important}
+ body{max-width:none;padding:0;background:#fff;color:#000}
+ nav#toc{box-shadow:none;break-after:page}
+ nav#toc .toc-list{display:block!important;columns:2}
+ h2{break-before:page;background:#f1f4f6!important;color:#123!important}
+ .cover{break-after:page}
+}
+
+</style>
+</head>
+<body>
+<div id="readerbar" role="toolbar" aria-label="ابزارهای مطالعه">
+<span class="brand">راهنمای مطالعهٔ جزوه</span>
+<input id="bookSearch" type="search" placeholder="جست‌وجو در متن جزوه…" aria-label="جست‌وجو در متن جزوه">
+<span id="searchStatus" aria-live="polite"></span>
+<button type="button" id="fontDown" aria-label="کوچک‌تر کردن قلم">A−</button>
+<button type="button" id="fontUp" aria-label="بزرگ‌تر کردن قلم">A+</button>
+<button type="button" id="themeToggle">حالت شب</button>
+<button type="button" onclick="window.print()">چاپ / PDF</button>
+</div>
+
+<div id="bar"></div><a id="up" href="#top">فهرست ↑</a>
+<div class="cover" id="top"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="9" fill="#f2b705"/><g fill="#f2b705"><path id="w" d="M7-12.1 22-38.1A44 44 0 0 0-22-38.1L-7-12.1A14 14 0 0 1 7-12.1Z"/><use href="#w" transform="rotate(120)"/><use href="#w" transform="rotate(240)"/></g></svg>
+<h1>جزوه ریاضی عمومی<br><small>کارشناسی تکنولوژی پرتوشناسی (رادیولوژی)</small></h1>
+<div class="who"><b>مدرس: دکتر محمد صادق لؤلؤ</b><br>عضو هیئت علمی گروه آمار زیستی، دانشکده علوم پزشکی بهبهان</div>
+<p style="text-align:center;color:var(--mut);margin-bottom:0">۲ واحد نظری | سرفصل‌ها: معادلات خط و منحنی‌ها، دنباله و سری‌ها، حساب دیفرانسیل و انتگرال</p>
+</div>
+
+<nav id="toc" aria-label="فهرست مطالب">
+<div class="toc-head"><b>فهرست مطالب</b><a href="#refs">منابع و نقشهٔ سرفصل‌ها</a></div>
+<div class="toc-tools"><span>برای رفتن به هر بخش، عنوان آن را انتخاب کنید.</span><button type="button" id="tocToggle" aria-expanded="true">جمع‌کردن فهرست</button></div>
+<ol class="toc-list">
+<li><a href="#c0"><span class="toc-no">۰</span> مقدمه و آشنایی با نمادها</a></li>
+<li><a href="#c1"><span class="toc-no">۱</span> مرور جبر و معادلهٔ درجهٔ دوم</a></li>
+<li><a href="#c2"><span class="toc-no">۲</span> معادلات خط و منحنی‌ها</a></li>
+<li><a href="#c3"><span class="toc-no">۳</span> توابع نمایی و لگاریتمی</a></li>
+<li><a href="#c4"><span class="toc-no">۴</span> دنباله و سری</a></li>
+<li><a href="#c5"><span class="toc-no">۵</span> حد و پیوستگی</a></li>
+<li><a href="#c6"><span class="toc-no">۶</span> مشتق</a></li>
+<li><a href="#c7"><span class="toc-no">۷</span> کاربردهای مشتق</a></li>
+<li><a href="#c8"><span class="toc-no">۸</span> انتگرال</a></li>
+<li><a href="#c9"><span class="toc-no">۹</span> مدل‌های کاربردی در رادیولوژی</a></li>
+<li><a href="#c10"><span class="toc-no">۱۰</span> مباحث تکمیلی</a></li>
+<li><a href="#c11"><span class="toc-no">۱۱</span> خلاصهٔ فرمول‌های مهم</a></li>
+</ol></nav>
+
+<h2 id="refs">کتاب‌های مرجع و نقشهٔ سرفصل‌ها</h2>
+<p>این جزوه جایگزین کتاب نیست؛ برای مطالعهٔ عمیق‌تر و تمرین بیشتر از منابع زیر استفاده کنید. نام مترجم، ناشر و ویرایش ترجمه‌های فارسی در چاپ‌های مختلف متفاوت است؛ ویرایش موجود را از کتابخانهٔ دانشکده یا مدرس بپرسید.</p>
+<h3>مراجع فارسی</h3>
+<ol class="exl">
+<li><b>حساب دیفرانسیل و انتگرال</b> (ترجمهٔ فارسی کتاب جیمز استوارت): مرجع اصلی پیشنهادی؛ مثال و تمرین فراوان.</li>
+<li><b>حساب دیفرانسیل و انتگرال و هندسهٔ تحلیلی</b> (ترجمهٔ فارسی کتاب توماس): مناسب مرور مشتق، انتگرال و کاربردها.</li>
+<li><b>حساب دیفرانسیل و انتگرال</b> (ترجمهٔ فارسی کتاب هوارد آنتون): توضیح گام‌به‌گام و ساده.</li>
+<li><b>منبع مصوب سرفصل رشته</b> (کتاب «ریاضی عمومی» معرفی‌شده در برنامهٔ درسی کارشناسی تکنولوژی پرتوشناسی): عنوان دقیق را از مدرس بگیرید.</li>
+<li>ترجمه‌های فارسی کتاب‌های فیزیک تصویربرداری (بوشونگ، بوشبرگ): برای دیدن کاربردهای فصل ۹.</li>
+</ol>
+<h3>مراجع انگلیسی</h3>
+<ul class="en" dir="ltr">
+<li>J. Stewart, <i>Calculus: Early Transcendentals</i>, Cengage.</li>
+<li>G. B. Thomas Jr. et al., <i>Thomas' Calculus</i>, Pearson.</li>
+<li>H. Anton, I. Bivens, S. Davis, <i>Calculus: Early Transcendentals</i>, Wiley.</li>
+<li>R. A. Adams, C. Essex, <i>Calculus: A Complete Course</i>, Pearson.</li>
+<li>C. Neuhauser, <i>Calculus for Biology and Medicine</i>, Pearson (life-science examples).</li>
+<li>J. T. Bushberg et al., <i>The Essential Physics of Medical Imaging</i>, Wolters Kluwer.</li>
+<li>W. R. Hendee, E. R. Ritenour, <i>Medical Imaging Physics</i>, Wiley.</li>
+<li>S. C. Bushong, <i>Radiologic Science for Technologists</i>, Elsevier.</li>
+<li>Free: Khan Academy (Calculus), Paul's Online Math Notes (tutorial.math.lamar.edu).</li>
+</ul>
+<h3>نقشهٔ سرفصل‌ها به فصل‌ها</h3>
+<table><tr><th>سرفصل</th><th>فصل‌ها</th></tr>
+<tr><td>معادلات خط و منحنی‌ها</td><td>۱، ۲، ۳، ۱۰-۱ (و ۱۰-۲ برای مثلثات)</td></tr>
+<tr><td>دنباله و سری‌ها</td><td>۴، ۱۰-۳ (سری تیلور)</td></tr>
+<tr><td>حد و پیوستگی</td><td>۵</td></tr>
+<tr><td>حساب دیفرانسیل</td><td>۶، ۷، ۱۰-۴</td></tr>
+<tr><td>حساب انتگرال</td><td>۸، ۱۰-۵</td></tr>
+<tr><td>کاربردها در رادیولوژی</td><td>۹، ۱۰-۲ تا ۱۰-۴</td></tr></table>
+<p><small>این نقشه بر پایهٔ سرفصل‌های درج‌شده در جلد جزوه است؛ در صورت تفاوت با برنامهٔ ابلاغی دانشکده، سرفصل رسمی ملاک است.</small></p>
+<!-- ================= 0 ================= -->
+<h2 id="c0">فصل ۰: مقدمه</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>از کجا بدانیم چند ساعت بعد، چقدر پرتو در بدن بیمار باقی مانده است؟<b>در پایان فصل می‌توانید</b>نقشهٔ راه جزوه و نمادهای اصلی را بشناسید.</div>
+<p>تکنولوژیست پرتوشناسی هر روز با اعدادی سروکار دارد که پشت آن‌ها ریاضی است: زمان باقی‌مانده تا افت فعالیت یک رادیوداروی تصویربرداری، میزان تضعیف پرتو توسط سرب یا بدن بیمار، تغییر دوز با فاصله از منبع و تنظیم mAs و kVp. این جزوه ابزارهای لازم را قدم‌به‌قدم می‌سازد: ابتدا جبر و خط و منحنی (زبان رسم نمودار)، سپس تابع نمایی و لگاریتم (زبان واپاشی و تضعیف)، آن‌گاه دنباله و سری (جمع‌های تکراری)، و سرانجام مشتق و انتگرال (آهنگ تغییر و مقدار تجمعی).</p>
+<h3>روش مطالعه</h3>
+<p>هر فصل از توضیح مفهومی شروع می‌شود، سپس قاعده‌ها در کادر آبی، مثال‌های حل‌شده در کادر سبز و تمرین‌ها در کادر نارنجی آمده‌اند. پاسخ تمرین‌ها در انتهای هر فصل قابل باز شدن است؛ پیش از نگاه کردن به پاسخ حتماً خودتان حل کنید. فرمول‌های مهم شماره دارند و در متن به آن‌ها ارجاع می‌دهیم.</p>
+<h3>نمادهای پرکاربرد</h3>
+<table>
+<tr><th>نماد</th><th>خوانش</th><th>کاربرد در جزوه</th></tr>
+<tr><td>$\lambda$</td><td>لامبدا</td><td>ثابت واپاشی (بر ساعت، بر روز)</td></tr>
+<tr><td>$\mu$</td><td>مو</td><td>ضریب تضعیف خطی (بر سانتی‌متر)</td></tr>
+<tr><td>$\tau$</td><td>تا</td><td>میانگین عمر هسته</td></tr>
+<tr><td>$\Delta x$</td><td>دلتا</td><td>تغییر مقدار $x$</td></tr>
+<tr><td>$\sum$</td><td>سیگما</td><td>جمع چند جمله</td></tr>
+<tr><td>$\int$</td><td>انتگرال</td><td>جمع پیوسته / مساحت</td></tr>
+<tr><td>$e\approx2.718$</td><td>عدد نپر</td><td>پایه تابع نمایی طبیعی</td></tr>
+</table>
+
+<!-- ================= 1 ================= -->
+<h2 id="c1">فصل ۱: مرور جبر و معادلهٔ درجهٔ دوم</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>اگر جبر بلنگد، ساده‌ترین محاسبهٔ دوز هم غلط از آب درمی‌آید.<b>در پایان فصل می‌توانید</b>اتحادها، معادلهٔ درجه دوم و نامعادله را بدون خطا حل کنید.</div>
+<p>پیش از ورود به مباحث اصلی، چند مهارت جبری را مرور می‌کنیم؛ بخش بزرگی از اشتباهات در ریاضی عمومی از خطاهای جبری است نه از مفاهیم جدید.</p>
+<div class="th">
+\begin{align}
+(a+b)^2&=a^2+2ab+b^2\label{eq:id1}\\
+(a-b)^2&=a^2-2ab+b^2\label{eq:id2}\\
+a^2-b^2&=(a-b)(a+b)\label{eq:id3}
+\end{align}
+</div>
+<p>معادلهٔ درجهٔ دوم $ax^2+bx+c=0$ با $a\ne0$ را با مبین $\Delta=b^2-4ac$ حل می‌کنیم. اگر $\Delta>0$ دو ریشه حقیقی، اگر $\Delta=0$ یک ریشه مضاعف و اگر $\Delta&lt;0$ ریشه حقیقی وجود ندارد.</p>
+<div class="th">
+\begin{equation}x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\label{eq:quad}\end{equation}
+</div>
+<button class="tb" data-k="quad">🖊 توضیح روی تخته: ریشه‌های درجه دوم</button>
+<figure><div id="f1"></div><figcaption>نمودار $y=x^2-5x+6$؛ ریشه‌ها نقاط برخورد نمودار با محور $x$ هستند و رأس سهمی در نقطه کمینه قرار دارد.</figcaption></figure>
+<div class="ex"><div>معادله $x^2-5x+6=0$ را حل کنید.</div>
+<div class="sol"><ol class="exl"><li><b>ضریب‌ها:</b> معادله به شکل $ax^2+bx+c=0$ است، پس $a=1,\ b=-5,\ c=6$ (علامت منفی $b$ را نگه دارید).</li><li><b>مبین:</b> $\Delta=b^2-4ac=(-5)^2-4(1)(6)=25-24=1$. چون $\Delta>0$ دو ریشهٔ حقیقی داریم.</li><li><b>جای‌گذاری:</b> $x=\dfrac{-b\pm\sqrt\Delta}{2a}=\dfrac{5\pm1}{2}$.</li><li><b>دو ریشه:</b> $x=\frac{5+1}{2}=3$ و $x=\frac{5-1}{2}=2$.</li><li><b>راستی‌آزمایی:</b> $3^2-15+6=0$ و $2^2-10+6=0$ ✓. راه دوم: دو عددی بیابید که ضربشان $6$ و جمعشان $-5$ باشد: $-2$ و $-3$ پس $(x-2)(x-3)=0$.</li></ol></div></div>
+<div class="ex"><div>نامعادله $3x-5>7$ و $x^2-4&lt;0$ را حل کنید.</div>
+<div class="sol"><ol class="exl"><li><b>الف) $3x-5>7$:</b> ۵ را به دو طرف اضافه می‌کنیم: $3x>12$. سپس بر ۳ (عدد مثبت، پس جهت نامساوی عوض نمی‌شود) تقسیم می‌کنیم: $x>4$.</li><li><b>ب) $x^2-4&lt;0$ — گام ۱، تجزیه:</b> با اتحاد مزدوج $(x-2)(x+2)&lt;0$.</li><li><b>گام ۲، ریشه‌ها:</b> عامل‌ها در $x=2$ و $x=-2$ صفر می‌شوند. این دو نقطه محور اعداد را به سه بازه می‌شکنند: $x&lt;-2$ ، $-2&lt;x&lt;2$ و $x>2$. در هر بازه علامت هر عامل ثابت می‌ماند.</li><li><b>گام ۳، آزمون نقطه:</b> از هر بازه یک عدد می‌گیریم. $x=-3$: $(-5)(-1)=+5$ مثبت. $x=0$: $(-2)(2)=-4$ منفی. $x=3$: $(1)(5)=+5$ مثبت.</li><li><b>گام ۴، انتخاب:</b> ما حاصل‌ضرب <u>منفی</u> می‌خواهیم، پس فقط بازهٔ وسط درست است. چون نامساوی اکید ($&lt;$) است، خود $\pm2$ (که حاصل‌ضرب را صفر می‌کنند) جواب نیستند: $x\in(-2,\,2)$ یعنی $-2&lt;x&lt;2$.</li><li><b>چرا پاسخ، بازهٔ بین ۲- و ۲ است؟</b> حاصل‌ضرب دو عدد وقتی منفی است که علامتشان مخالف باشد. حالت اول: $x-2>0$ و $x+2&lt;0$ یعنی $x>2$ و $x&lt;-2$ که هم‌زمان ممکن نیست. حالت دوم: $x-2&lt;0$ و $x+2>0$ یعنی $x&lt;2$ و $x>-2$ که همان $-2&lt;x&lt;2$ است. راه کوتاه: $x^2&lt;4\Rightarrow|x|&lt;2$.</li></ol><table><tr><th>بازه</th><th>$x&lt;-2$</th><th>$-2&lt;x&lt;2$</th><th>$x>2$</th></tr><tr><td>$x-2$</td><td>−</td><td>−</td><td>+</td></tr><tr><td>$x+2$</td><td>−</td><td>+</td><td>+</td></tr><tr><td>حاصل‌ضرب</td><td>+</td><td><b>−</b></td><td>+</td></tr></table><div id="m_sgn"></div></div></div>
+<div class="wr"><p>خطای رایج: $(a+b)^2=a^2+b^2$. این برابری نادرست است؛ جمله میانی $2ab$ را فراموش نکنید. همچنین $\sqrt{a^2+b^2}\neq a+b$.</p></div>
+<div class="pr"><b>تمرین‌های فصل ۱</b>
+<ol class="exl">
+<li>عبارت $(2x-3)^2$ را بسط دهید.</li>
+<li>عبارت $x^2-9x+20$ را تجزیه کنید.</li>
+<li>معادله $2x^2-3x-2=0$ را حل کنید.</li>
+<li>عبارت $\dfrac{x^2-1}{x+1}$ را ساده کنید.</li>
+<li>نامعادله $x^2-4x+3\le0$ را حل کنید.</li>
+</ol></div>
+<details><summary>پاسخ تمرین‌های فصل ۱</summary><ol class="exl">
+<li>$4x^2-12x+9$.</li>
+<li>$(x-4)(x-5)$.</li>
+<li>$\Delta=25$ ؛ $x=\frac{3\pm5}{4}$ یعنی $x=2$ یا $x=-\frac12$.</li>
+<li>$x-1$ (به شرط $x\ne-1$).</li>
+<li>$(x-1)(x-3)\le0\Rightarrow 1\le x\le3$.</li>
+</ol></details>
+
+<!-- ================= 2 ================= -->
+<div class="nt"><ul><li><b>الگوی حل هر نامعادلهٔ چندجمله‌ای:</b> (۱) همه‌چیز را به یک طرف ببرید و طرف دیگر صفر شود؛ (۲) تجزیه کنید؛ (۳) ریشه‌ها را روی محور بگذارید؛ (۴) از هر بازه یک عدد آزمون کنید؛ (۵) بازه‌های دارای علامت خواسته‌شده را برگزینید. برای $\le$ و $\ge$ ریشه‌ها هم جزو جواب‌اند.</li><li><b>قدر مطلق:</b> $|x|&lt;a\iff -a&lt;x&lt;a$ و $|x|>a\iff x&lt;-a$ یا $x>a$ (برای $a>0$).</li><li><b>هرگز</b> نامعادله را در عبارتی که علامتش نامعلوم است (مثل $x-2$) ضرب یا تقسیم نکنید؛ به‌جای آن همه‌چیز را به یک طرف ببرید.</li><li><b>راستی‌آزمایی:</b> جواب را همیشه با یک عدد جای‌گذاری کنید؛ این ساده‌ترین راه کشف خطاست.</li></ul></div>
+<h2 id="c2">فصل ۲: معادلات خط و منحنی‌ها</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>اگر mAs دو برابر شود، دوز چه تغییری می‌کند؟<b>در پایان فصل می‌توانید</b>معادلهٔ خط را بنویسید، شیب را تفسیر کنید و منحنی‌ها را بشناسید.</div>
+<h3>۲-۱ شیب و معادله خط</h3>
+<p>خط ساده‌ترین مدل رابطه دو کمیت است. مثلاً اگر دوز خروجی دستگاه با افزایش mAs به‌طور یکنواخت زیاد شود، رابطه آن‌ها خطی است. هر خط با دو چیز مشخص می‌شود: «شیب» که نشان می‌دهد با یک واحد افزایش $x$ مقدار $y$ چقدر تغییر می‌کند، و «عرض از مبدأ» که مقدار $y$ در $x=0$ است.</p>
+<div class="df">
+شیب خط گذرنده از دو نقطه $(x_1,y_1)$ و $(x_2,y_2)$ برابر است با نسبت تغییر عمودی به تغییر افقی:
+\begin{equation}m=\frac{y_2-y_1}{x_2-x_1}=\frac{\Delta y}{\Delta x}\label{eq:slope}\end{equation}
+</div>
+<button class="tb" data-k="slope">🖊 توضیح روی تخته: شیب خط</button>
+<div class="th">
+\begin{align}
+y-y_1&=m\,(x-x_1)\label{eq:pt}\\
+y&=mx+b\label{eq:sl}\\
+\frac{x}{a}+\frac{y}{b}&=1\label{eq:int}
+\end{align}
+در \eqref{eq:int}، $a$ و $b$ به‌ترتیب طول و عرض از مبدأ هستند. برای دو خط با شیب‌های $m_1,m_2$، شرط «موازی بودن» ($\parallel$) و شرط «عمود بودن» ($\perp$) به‌ترتیب برابر است با:
+\begin{equation}m_1=m_2\ \ (\parallel),\qquad m_1m_2=-1\ \ (\perp)\label{eq:perp}\end{equation}
+</div>
+<button class="tb" data-k="sl">🖊 توضیح روی تخته: معادلهٔ خط</button>
+<figure><div id="f2"></div><figcaption>خط گذرنده از $A(1,2)$ و $B(3,8)$؛ شیب برابر نسبت $\Delta y=6$ به $\Delta x=2$ یعنی ۳ است.</figcaption></figure>
+<div class="ex"><div>معادله خط گذرنده از $(1,2)$ و $(3,8)$ را بنویسید.</div>
+<div class="sol"><ol class="exl"><li><b>شیب:</b> $m=\dfrac{y_2-y_1}{x_2-x_1}=\dfrac{8-2}{3-1}=3$.</li><li><b>فرمول نقطه–شیب</b> با نقطهٔ $(1,2)$: $y-2=3(x-1)$.</li><li><b>ساده‌سازی:</b> $y=3x-3+2=3x-1$.</li><li><b>راستی‌آزمایی:</b> نقطهٔ دیگر را جای‌گذاری کنید: $3(3)-1=8$ ✓.</li></ol></div></div>
+<div class="ex"><div>دستگاهی در $\text{mAs}=10$ دوز ۲ و در $\text{mAs}=40$ دوز ۸ میلی‌گری نشان می‌دهد. با فرض خطی بودن رابطه، دوز را برای ۲۵ mAs پیش‌بینی کنید.</div>
+<div class="sol">شیب: $m=\frac{8-2}{40-10}=0.2$. معادله: $D-2=0.2(\text{mAs}-10)$. برای ۲۵: $D=2+0.2\times15=5$ میلی‌گری. اینجا شیب معنی فیزیکی دارد: به ازای هر mAs اضافه ۰٫۲ میلی‌گری دوز افزایش می‌یابد.</div></div>
+<div class="ex"><div>خطی عمود بر $y=2x+1$ بنویسید که از نقطه $(0,1)$ بگذرد.</div>
+<div class="sol"><ol class="exl"><li><b>شیب خط داده‌شده:</b> $m_1=2$.</li><li><b>شیب عمود:</b> $m_1m_2=-1\Rightarrow m_2=-\frac1{m_1}=-\frac12$.</li><li><b>عرض از مبدأ:</b> نقطهٔ $(0,1)$ روی محور $y$ است، پس $b=1$.</li><li><b>معادله:</b> $y=-\frac12x+1$. بررسی: $2\times(-\frac12)=-1$ ✓.</li></ol></div></div>
+<div class="ex"><div>خط $3x+2y=12$ را به صورت $y=mx+b$ بنویسید و محل برخورد با محورها را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>y را تنها کنید:</b> $2y=12-3x$ و تقسیم بر ۲: $y=-\frac32x+6$. پس $m=-\frac32$ و $b=6$.</li><li><b>برخورد با محور $y$:</b> $x=0$ را بگذارید: $y=6$ یعنی نقطهٔ $(0,6)$.</li><li><b>برخورد با محور $x$:</b> $y=0$ را بگذارید: $3x=12$ پس $x=4$ یعنی نقطهٔ $(4,0)$.</li></ol></div></div>
+
+<h3>۲-۲ دایره، سهمی و بیضی</h3>
+<p>مقاطع بدن در CT و MRI تقریباً دایره یا بیضی‌اند و مسیر برخی ذرات باردار در میدان مغناطیسی دایره‌ای است. معادله‌های استاندارد این منحنی‌ها را باید بشناسیم.</p>
+<div class="th">
+\begin{align}
+(x-a)^2+(y-b)^2&=r^2\label{eq:circ}\\
+y&=ax^2+bx+c,\qquad x_{\text{v}}=-\frac{b}{2a}\label{eq:parab}\\
+\frac{x^2}{a^2}+\frac{y^2}{b^2}&=1\label{eq:ell}
+\end{align}
+معادله \eqref{eq:circ} دایره‌ای به مرکز $(a,b)$ و شعاع $r$ است؛ در \eqref{eq:parab} عدد $x_{\text{v}}$ طول رأس سهمی است و در \eqref{eq:ell} نیم‌محورهای بیضی $a$ و $b$ هستند.
+</div>
+<button class="tb" data-k="circ">🖊 توضیح روی تخته: دایره</button>
+<figure><div id="f3"></div><figcaption>دایره $(x-3)^2+(y+2)^2=16$ به مرکز $(3,-2)$ و شعاع ۴.</figcaption></figure>
+<div class="ex"><div>معادله $x^2+y^2-6x+4y-3=0$ چه منحنی‌ای است؟</div>
+<div class="sol"><ol class="exl"><li><b>هدف:</b> رسیدن به شکل $(x-a)^2+(y-b)^2=r^2$ با «مربع کامل».</li><li><b>گروه‌بندی:</b> $(x^2-6x)+(y^2+4y)=3$.</li><li><b>مربع کامل:</b> نصف ضریب هر متغیر را به توان ۲ می‌رسانیم و دو طرف اضافه می‌کنیم: $x^2-6x+9=(x-3)^2$ و $y^2+4y+4=(y+2)^2$.</li><li><b>دو طرف:</b> $(x-3)^2+(y+2)^2=3+9+4=16$.</li><li><b>نتیجه:</b> دایره‌ای به مرکز $(3,-2)$ و شعاع $r=\sqrt{16}=4$ (توجه: مرکز علامت مخالف عددهای داخل پرانتز است).</li></ol></div></div>
+<div class="ex"><div>رأس سهمی $y=-x^2+6x+1$ را بیابید و بگویید بیشینه یا کمینه است.</div>
+<div class="sol"><ol class="exl"><li><b>ضریب‌ها:</b> $a=-1,\ b=6,\ c=1$.</li><li><b>طول رأس:</b> $x_v=-\dfrac{b}{2a}=-\dfrac{6}{-2}=3$.</li><li><b>عرض رأس:</b> $y_v=-(3)^2+6(3)+1=-9+18+1=10$.</li><li><b>نوع:</b> چون $a&lt;0$ سهمی رو به پایین است، پس رأس $(3,10)$ <u>بیشینه</u> است.</li></ol></div></div>
+<div class="ex"><div>نقاط برخورد خط $y=x+1$ و سهمی $y=x^2-1$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>برابر قرار دهید:</b> در نقطهٔ برخورد $y$ هر دو یکی است: $x+1=x^2-1$.</li><li><b>همه چیز یک طرف:</b> $x^2-x-2=0$.</li><li><b>تجزیه:</b> $(x-2)(x+1)=0$ پس $x=2$ یا $x=-1$.</li><li><b>یافتن $y$:</b> از خط: $y=3$ و $y=0$. نقاط: $(2,3)$ و $(-1,0)$.</li><li><b>راستی‌آزمایی در سهمی:</b> $2^2-1=3$ ✓ و $(-1)^2-1=0$ ✓.</li></ol></div></div>
+<div class="pr"><b>تمرین‌های فصل ۲</b>
+<ol class="exl">
+<li>معادله خط گذرنده از $(2,1)$ و $(4,9)$ را بنویسید.</li>
+<li>شیب و عرض از مبدأ خط $3x+2y=12$ را بیابید.</li>
+<li>خطی عمود بر $2x-y=3$ بنویسید که از $(1,1)$ بگذرد.</li>
+<li>مرکز و شعاع دایره $x^2+y^2-4x+6y-12=0$ را بیابید.</li>
+<li>رأس سهمی $y=2x^2-8x+3$ را بیابید.</li>
+<li>نقاط برخورد $y=x+2$ و $y=x^2$ را بیابید.</li>
+</ol></div>
+<details><summary>پاسخ تمرین‌های فصل ۲</summary><ol class="exl">
+<li>$m=4$ ؛ $y=4x-7$.</li>
+<li>$y=-\frac32x+6$ ؛ شیب $-\frac32$ و عرض از مبدأ ۶.</li>
+<li>شیب خط داده ۲ است، پس شیب عمود $-\frac12$ ؛ $y=-\frac12x+\frac32$.</li>
+<li>$(x-2)^2+(y+3)^2=25$ ؛ مرکز $(2,-3)$ و شعاع ۵.</li>
+<li>$x_{\text{v}}=2$ و $y=8-16+3=-5$ ؛ رأس $(2,-5)$.</li>
+<li>$(2,4)$ و $(-1,1)$.</li>
+</ol></details>
+
+<!-- ================= 3 ================= -->
+<div class="nt"><ul><li><b>سه شکل معادلهٔ خط:</b> $y=mx+b$، نقطه–شیب $y-y_1=m(x-x_1)$ و کلی $Ax+By=C$. اگر شیب و یک نقطه دارید از دومی شروع کنید.</li><li><b>فاصله و وسط:</b> فاصلهٔ دو نقطه $d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$ و نقطهٔ وسط $\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)$.</li><li><b>برخورد دو منحنی:</b> همیشه $y$ها را برابر بگذارید، $x$ را بیابید، سپس $y$ را با یکی از معادله‌ها حساب و در دیگری امتحان کنید.</li><li><b>سهمی:</b> $a>0$ رو به بالا (کمینه) و $a&lt;0$ رو به پایین (بیشینه)؛ تعداد ریشه‌ها را مبین $\Delta$ تعیین می‌کند.</li></ul></div>
+<h2 id="c3">فصل ۳: توابع نمایی و لگاریتمی</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>چرا سرب شدت پرتو را هرگز دقیقاً به صفر نمی‌رساند؟<b>در پایان فصل می‌توانید</b>با توان و لگاریتم کار کنید و مجهولِ داخل توان را بیابید.</div>
+<p>در تابع نمایی $y=a^x$ متغیر در توان است. چنین توابعی وقتی ظاهر می‌شوند که آهنگ تغییر یک کمیت متناسب با مقدار خود آن کمیت باشد: هر چه هسته رادیواکتیو بیشتر باشد، واپاشی‌های بیشتری رخ می‌دهد. مهم‌ترین پایه، عدد نپر $e\approx2.718$ است. لگاریتم وارون تابع نمایی است و برای «حل کردن توان» به کار می‌رود.</p>
+<div class="th">
+\begin{align}
+a^{x}a^{y}&=a^{x+y},\qquad (a^x)^y=a^{xy},\qquad a^{-x}=\frac1{a^x}\label{eq:exp}\\
+\log_a(xy)&=\log_a x+\log_a y,\qquad \log_a\frac xy=\log_a x-\log_a y\label{eq:log1}\\
+\log_a x^n&=n\log_a x,\qquad \log_a a=1,\qquad \log_a 1=0\label{eq:log2}\\
+\ln x&=\log_e x,\qquad e^{\ln x}=x,\qquad \ln e^{x}=x\label{eq:ln}
+\end{align}
+</div>
+<button class="tb" data-k="log1">🖊 توضیح روی تخته: لگاریتم ضرب</button>
+<figure><div id="f4"></div><figcaption>رشد نمایی $e^{x}$ و کاهش نمایی $e^{-x}$؛ هر دو از نقطه $(0,1)$ می‌گذرند و هرگز منفی نمی‌شوند.</figcaption></figure>
+<figure><div id="f5"></div><figcaption>نمودار لگاریتم در پایه‌های $e$، ۲ و ۱۰؛ همگی از $(1,0)$ می‌گذرند و برای $x\le0$ تعریف نشده‌اند.</figcaption></figure>
+<div class="nt"><p>لگاریتم عدد منفی یا صفر تعریف نشده است و دامنه $\ln x$ فقط $x>0$ است. همچنین $\ln2\approx0.693$ و $\ln10\approx2.303$ را حفظ کنید؛ در فصل‌های بعد زیاد لازم می‌شوند.</p></div>
+<h3>مقیاس لگاریتمی: دسی‌بل (آشنا در سونوگرافی)</h3>
+<p>وقتی نسبت دو شدت بسیار بزرگ یا کوچک است، مقیاس لگاریتمی مناسب‌تر است:</p>
+<div class="df">
+\begin{equation}L=10\log_{10}\frac{I}{I_0}\label{eq:db}\end{equation}
+</div>
+<div class="ex"><div>مقدار عبارت‌های $\log_{10}1000$، $\ln e^5$ و $\log_2 8+\log_2 4$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li>$\log_{10}1000$ یعنی «۱۰ به چه توانی ۱۰۰۰ می‌شود؟» چون $10^3=1000$ پس برابر $3$ است.</li><li>$\ln e^5=5$ زیرا $\ln$ و $e^{(\cdot)}$ وارون یکدیگرند.</li><li>$\log_28=3$ (چون $2^3=8$) و $\log_24=2$؛ مجموع $=5$. راه دوم: $\log_2(8\cdot4)=\log_232=5$.</li></ol></div></div>
+<div class="ex"><div>معادله $e^{-0.5t}=0.25$ را حل کنید.</div>
+<div class="sol"><ol class="exl"><li><b>لگاریتم طبیعی دو طرف:</b> $-0.5t=\ln0.25$.</li><li><b>مقدار:</b> $\ln0.25=-\ln4\approx-1.386$.</li><li><b>تقسیم:</b> $t=\dfrac{-1.386}{-0.5}\approx2.77$. بررسی: $e^{-0.5\times2.77}=e^{-1.386}\approx0.25$ ✓.</li></ol></div></div>
+<div class="ex"><div>نسبت شدت ۱۰۰ و ۱۰۰۰ چند دسی‌بل است؟</div>
+<div class="sol"><ol class="exl"><li><b>فرمول:</b> $\text{dB}=10\log_{10}\dfrac{I}{I_0}$.</li><li><b>نسبت ۱۰۰:</b> $10\log_{10}100=10\times2=20\ \text{dB}$.</li><li><b>نسبت ۱۰۰۰:</b> $10\log_{10}1000=10\times3=30\ \text{dB}$. هر ده برابر شدن شدت، ۱۰ دسی‌بل اضافه می‌کند.</li></ol></div></div>
+<div class="ex"><div>عبارت $\ln12-\ln4$ را ساده کنید و معادله $3^x=81$ را حل کنید.</div>
+<div class="sol"><ol class="exl"><li><b>قانون تفاضل:</b> $\ln12-\ln4=\ln\dfrac{12}{4}=\ln3\approx1.099$.</li><li><b>هم‌پایه کردن:</b> $81=3^4$ پس $3^x=3^4$ و توان‌ها برابرند: $x=4$. راه دوم: $x=\dfrac{\ln81}{\ln3}=4$.</li></ol></div></div>
+<div class="wr"><p>خطای رایج: $\ln(x+y)=\ln x+\ln y$. این درست نیست. لگاریتم، «ضرب» را به جمع تبدیل می‌کند، نه جمع را.</p></div>
+<div class="pr"><b>تمرین‌های فصل ۳</b>
+<ol class="exl">
+<li>عبارت $\dfrac{2^3\cdot2^4}{2^5}$ را حساب کنید.</li>
+<li>مقدار $\log_264$ و $\log_{10}0.001$ را بیابید.</li>
+<li>معادلات $2^x=32$ و $\ln x=2$ را حل کنید.</li>
+<li>نسبت شدت $0.01$ چند دسی‌بل است؟</li>
+<li>معادله $5e^{-0.3t}=1$ را حل کنید.</li>
+<li>عبارت $\ln6+\ln2-\ln3$ را ساده کنید.</li>
+</ol></div>
+<details><summary>پاسخ تمرین‌های فصل ۳</summary><ol class="exl">
+<li>$2^{3+4-5}=2^2=4$.</li>
+<li>۶ ؛ $-3$.</li>
+<li>$x=5$ ؛ $x=e^2\approx7.39$.</li>
+<li>$10\log_{10}0.01=-20$ دسی‌بل.</li>
+<li>$e^{-0.3t}=0.2\Rightarrow t=\frac{\ln5}{0.3}\approx5.36$.</li>
+<li>$\ln\frac{6\cdot2}{3}=\ln4\approx1.386$.</li>
+</ol></details>
+
+<h3>پلی میان نمایی و خط: نمودار نیمه‌لگاریتمی</h3>
+<p>اگر از دو طرف رابطهٔ $I=I_0e^{-\mu x}$ لگاریتم طبیعی بگیریم، منحنی به خط راست تبدیل می‌شود:</p>
+<div class="df">\begin{equation}\ln I=\ln I_0-\mu x\label{eq:semi}\end{equation}</div>
+<p>این همان $y=mx+b$ فصل ۲ است: شیب خط برابر $-\mu$ و عرض از مبدأ برابر $\ln I_0$ است. پس با دو اندازه‌گیری می‌توان ضریب تضعیف را به دست آورد.</p>
+<div class="ex"><div>شدت پشت ۱ سانتی‌متر از ماده‌ای ۸۰ واحد و پشت ۳ سانتی‌متر ۲۰ واحد است. $\mu$ و HVL (ضخامتی که شدت را نصف می‌کند) را بیابید.</div>
+<div class="sol">$\mu=\frac{\ln80-\ln20}{3-1}=\frac{\ln4}{2}\approx0.693\ \text{cm}^{-1}$ و HVL برابر ۱ سانتی‌متر است. بررسی: در ۲ سانتی‌متر اضافه، شدت دو بار نصف شده است.</div></div>
+<!-- ================= 4 ================= -->
+<div class="nt"><ul><li><b>قوانین توان:</b> $a^ma^n=a^{m+n}$، $\frac{a^m}{a^n}=a^{m-n}$، $(a^m)^n=a^{mn}$، $a^{-n}=\frac1{a^n}$.</li><li><b>قوانین لگاریتم:</b> $\log(xy)=\log x+\log y$، $\log\frac xy=\log x-\log y$، $\log x^k=k\log x$، و تغییر پایه $\log_ax=\frac{\ln x}{\ln a}$.</li><li><b>روش حل معادلهٔ نمایی:</b> نمایی را تنها کنید، از دو طرف $\ln$ بگیرید، توان را پایین بیاورید، سپس جبر معمول. برای لگاریتمی بالعکس: از دو طرف نمایی بگیرید.</li><li><b>یادآوری:</b> $\ln$ فقط برای عددهای مثبت تعریف است؛ جواب‌ها را در معادلهٔ اصلی امتحان کنید.</li></ul></div>
+<h2 id="c4">فصل ۴: دنباله و سری</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>اگر فعالیت هر ساعت نصف شود، پس از ده ساعت چه می‌ماند؟<b>در پایان فصل می‌توانید</b>دنباله‌های حسابی و هندسی را تشخیص دهید و جمع بزنید.</div>
+<p>دنباله فهرستی مرتب از اعداد است: $a_1,a_2,a_3,\dots$ . سری حاصل‌جمع جمله‌های دنباله است. مثال رادیولوژیک: فعالیت یک ماده در پایان هر ساعت، یک دنباله است و مجموع دوزهای دریافتی در چند جلسه تصویربرداری، یک سری.</p>
+<div class="df">
+دنباله‌ای را «حسابی» می‌نامیم که اختلاف هر دو جمله متوالی ثابت (و برابر $d$) باشد، و «هندسی» که نسبت هر دو جمله متوالی ثابت (و برابر $r$) باشد.
+</div>
+<div class="th"><b>حسابی</b> با جمله اول $a_1$ و قدرنسبت $d$:
+\begin{align}
+a_n&=a_1+(n-1)d\label{eq:an}\\
+S_n&=\frac{n}{2}\,(a_1+a_n)=\frac n2\,[\,2a_1+(n-1)d\,]\label{eq:sn}
+\end{align}
+<b>هندسی</b> با جمله اول $a$ و نسبت $r$:
+\begin{align}
+a_n&=a\,r^{\,n-1}\label{eq:gn}\\
+S_n&=a\,\frac{1-r^{n}}{1-r}\quad(r\ne1)\label{eq:gs}\\
+S_\infty&=\frac{a}{1-r}\quad(|r|<1)\label{eq:ginf}
+\end{align}
+فرمول \eqref{eq:ginf} فقط وقتی معتبر است که قدرمطلق نسبت کمتر از ۱ باشد؛ در غیر این صورت مجموع بی‌نهایت جمله متناهی نیست.
+</div>
+<button class="tb" data-k="ginf">🖊 توضیح روی تخته: سری هندسی نامتناهی</button>
+<button class="tb" data-k="an">🖊 توضیح روی تخته: جملهٔ عمومی حسابی</button>
+<figure><div id="f6"></div><figcaption>افت فعالیت $^{99m}$Tc با نیمه‌عمر ۶ ساعت: در هر ۶ ساعت فعالیت نصف می‌شود.</figcaption></figure>
+<figure><div id="f7a" style="display:inline-block;width:49%;min-width:260px"></div><div id="f7b" style="display:inline-block;width:49%;min-width:260px"></div><figcaption>چپ: دنباله حسابی $a_n=5+3(n-1)$ روی یک خط راست است. راست: دنباله هندسی $800\left(\frac12\right)^{n-1}$ روی یک منحنی نمایی نزولی قرار دارد.</figcaption></figure>
+<h3>نماد سیگما</h3>
+<p>برای نوشتن مختصر مجموع‌ها از $\sum$ استفاده می‌کنیم. دو مجموع مهم:</p>
+<div class="th">
+\begin{align}
+\sum_{k=1}^{n}k&=\frac{n(n+1)}{2}\label{eq:sum1}\\
+\sum_{k=1}^{n}k^2&=\frac{n(n+1)(2n+1)}{6}\label{eq:sum2}
+\end{align}
+</div>
+<div class="ex"><div>در دنباله حسابی با $a_1=5$ و $d=3$، جمله دهم و مجموع ده جمله اول را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>جمله دهم:</b> $a_{10}=a_1+(n-1)d=5+9\times3=32$.</li><li><b>مجموع:</b> $S_{10}=\dfrac{n(a_1+a_n)}{2}=\dfrac{10(5+32)}{2}=185$.</li><li><b>بررسی:</b> جمله‌ها $5,8,11,\ldots,32$ هستند؛ میانگین $\frac{5+32}{2}=18.5$ و $10\times18.5=185$ ✓.</li></ol></div></div>
+<div class="ex"><div>ماده‌ای هر ساعت نصف می‌شود و فعالیت اولیه ۸۰۰ MBq است. فعالیت آن در آغاز ساعت چهارم، یعنی پس از ۳ ساعت، چقدر است؟</div>
+<div class="sol">دنباله هندسی با $a=800$ و $r=\frac12$ داریم. طبق \eqref{eq:gn}: $a_4=800\times\left(\frac12\right)^3=100$ MBq.</div></div>
+<div class="ex"><div>مجموع $10+5+2.5+1.25+\cdots$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>نوع دنباله:</b> هر جمله نصف قبلی است: هندسی با $a=10$ و $r=\frac12$.</li><li><b>شرط همگرایی:</b> $|r|=0.5&lt;1$ پس مجموع نامتناهی وجود دارد.</li><li><b>فرمول:</b> $S_\infty=\dfrac{a}{1-r}=\dfrac{10}{0.5}=20$.</li></ol></div></div>
+<div class="ex"><div>مجموع ۸ جمله اول $1+2+4+\cdots$ و مجموع $1+2+\cdots+100$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>الف) هندسی با $a=1,\ r=2$:</b> $S_8=a\dfrac{r^8-1}{r-1}=\dfrac{256-1}{1}=255$.</li><li><b>ب) حسابی (ایدهٔ گاوس):</b> جفت‌ها $1+100,\ 2+99,\ldots$ هر کدام ۱۰۱ و ۵۰ جفت داریم: $50\times101=5050$. با فرمول: $\frac{100\times101}{2}=5050$.</li></ol></div></div>
+<div class="ex"><div>عدد اعشاری $0.333\ldots$ را به کسر تبدیل کنید.</div>
+<div class="sol"><ol class="exl"><li><b>بسط:</b> $0.333\ldots=0.3+0.03+0.003+\cdots$ یک سری هندسی با $a=0.3$ و $r=0.1$.</li><li><b>مجموع:</b> $\dfrac{0.3}{1-0.1}=\dfrac{0.3}{0.9}=\dfrac13$.</li></ol></div></div>
+<div class="pr"><b>تمرین‌های فصل ۴</b>
+<ol class="exl">
+<li>در دنباله $2,6,10,\dots$ جمله بیستم و مجموع ۲۰ جمله اول را بیابید.</li>
+<li>در یک دنباله حسابی $a_3=11$ و $a_7=23$. جمله اول و $a_{10}$ را بیابید.</li>
+<li>مجموع ۱۰ جمله اول دنباله هندسی $1,2,4,\dots$ چقدر است؟</li>
+<li>مقدار $8+4+2+1+\cdots$ را حساب کنید.</li>
+<li>مقدار $\sum_{k=1}^{50}k$ را بیابید.</li>
+<li>در دنباله هندسی با جمله‌های مثبت $a_4=24$ و $a_6=96$. نسبت و جمله اول چیست؟</li>
+</ol></div>
+<details><summary>پاسخ تمرین‌های فصل ۴</summary><ol class="exl">
+<li>$d=4$ ؛ $a_{20}=2+76=78$ ؛ $S_{20}=10(2+78)=800$.</li>
+<li>$4d=12\Rightarrow d=3$ ؛ $a_1=11-6=5$ ؛ $a_{10}=5+27=32$.</li>
+<li>$\frac{1-2^{10}}{1-2}=1023$.</li>
+<li>$\frac{8}{1-\frac12}=16$.</li>
+<li>$\frac{50\times51}{2}=1275$.</li>
+<li>$r^2=\frac{96}{24}=4\Rightarrow r=2$ ؛ $a_1=\frac{24}{8}=3$.</li>
+</ol></details>
+
+<!-- ================= 5 ================= -->
+<div class="nt"><ul><li><b>خواص سیگما:</b> $\sum(a_k+b_k)=\sum a_k+\sum b_k$ و $\sum ca_k=c\sum a_k$؛ همچنین $\sum_{k=1}^nk=\frac{n(n+1)}2$ و $\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$.</li><li><b>تشخیص نوع دنباله:</b> اگر تفاوت متوالی ثابت است حسابی؛ اگر نسبت متوالی ثابت است هندسی.</li><li><b>مجموع هندسی متناهی:</b> $S_n=a\frac{1-r^n}{1-r}$ ($r\ne1$)؛ نامتناهی فقط وقتی $|r|&lt;1$ جواب $\frac a{1-r}$ دارد، وگرنه واگراست.</li></ul></div>
+<h2 id="c5">فصل ۵: حد و پیوستگی</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>می‌توان بی‌نهایت به یک مقدار نزدیک شد و هرگز به آن نرسید؟<b>در پایان فصل می‌توانید</b>حدهای پرکاربرد و حالت مبهم صفرصفرم را حل کنید.</div>
+<p>حد، ایده بنیادی حساب دیفرانسیل است. وقتی می‌نویسیم $\lim_{x\to a}f(x)=L$ یعنی هر چه $x$ به $a$ نزدیک‌تر شود (بی‌آنکه لزوماً برابر شود)، مقدار $f(x)$ به $L$ نزدیک‌تر می‌شود. دلیل اهمیت: مشتق، آهنگ «لحظه‌ای» است و برای لحظه‌ای کردن، باید بازه زمانی را به صفر میل داد.</p>
+<figure><div id="f8"></div><figcaption>تابع $\frac{x^2-4}{x-2}$ در $x=2$ تعریف نشده (دایره توخالی) ولی حد آن ۴ است.</figcaption></figure>
+<div class="th">
+\begin{align}
+\lim_{x\to a}[f\pm g]&=\lim f\pm\lim g,\qquad \lim_{x\to a}[f\,g]=\lim f\cdot\lim g\label{eq:lim1}\\
+\lim_{x\to a}\frac{f}{g}&=\frac{\lim f}{\lim g}\quad(\lim g\neq0)\label{eq:lim1b}\\
+\lim_{x\to0}\frac{\sin x}{x}&=1,\qquad \lim_{x\to\infty}\frac{1}{x}=0\label{eq:lim2}\\
+\lim_{x\to\infty}\frac{a_nx^n+\cdots}{b_nx^n+\cdots}&=\frac{a_n}{b_n}\label{eq:lim3}\\
+\lim_{n\to\infty}\left(1+\frac1n\right)^n&=e\label{eq:lime}
+\end{align}<p>در قاعدهٔ تقسیم، حد مخرج باید مخالف صفر باشد ($\lim g\neq0$).</p>
+</div>
+<p>اگر با جایگذاری مستقیم به حالت مبهم $\frac00$ رسیدیم، معمولاً با تجزیه، ساده کردن یا ضرب در مزدوج، ابهام را برطرف می‌کنیم. تابع $f$ را در $a$ «پیوسته» می‌گوییم هرگاه حد وجود داشته باشد و برابر $f(a)$ باشد، یعنی نمودار در آن نقطه بریدگی ندارد:</p>
+<div class="df">\begin{equation}\lim_{x\to a}f(x)=f(a)\label{eq:cont}\end{equation}</div>
+<div class="ex"><div>مقدار $\displaystyle\lim_{x\to2}\frac{x^2-4}{x-2}$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>جای‌گذاری مستقیم:</b> $\frac{0}{0}$ حالت مبهم است؛ یعنی باید ساده کرد.</li><li><b>تجزیه:</b> $\dfrac{(x-2)(x+2)}{x-2}$.</li><li><b>حذف عامل مشترک:</b> در حد $x\to2$ ولی $x\neq2$ است، پس می‌توان $(x-2)$ را حذف کرد: $x+2$.</li><li><b>حد:</b> $x+2\to4$.</li></ol></div></div>
+<div class="ex"><div>مقدار $\displaystyle\lim_{x\to\infty}\frac{3x^2+1}{x^2+5}$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>نوع حالت:</b> $\frac{\infty}{\infty}$.</li><li><b>تقسیم بر بزرگ‌ترین توان:</b> صورت و مخرج را بر $x^2$ تقسیم می‌کنیم: $\dfrac{3+\frac1{x^2}}{1+\frac5{x^2}}$.</li><li><b>حد:</b> وقتی $x\to\infty$ جمله‌های $\frac1{x^2}$ و $\frac5{x^2}$ به صفر می‌روند: $\frac{3}{1}=3$.</li></ol></div></div>
+<div class="ex"><div>مقدار $\displaystyle\lim_{x\to0}\frac{\sin5x}{x}$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>هدف:</b> شکل استاندارد $\lim_{u\to0}\frac{\sin u}{u}=1$.</li><li><b>ضرب و تقسیم در ۵:</b> $\dfrac{\sin5x}{x}=5\cdot\dfrac{\sin5x}{5x}$.</li><li><b>تغییر متغیر:</b> $u=5x\to0$ پس $\dfrac{\sin u}{u}\to1$ و حد برابر $5\times1=5$.</li></ol></div></div>
+<div class="ex"><div>مقدار $\displaystyle\lim_{x\to0}\frac{\sqrt{x+4}-2}{x}$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>جای‌گذاری:</b> $\frac00$ است.</li><li><b>ضرب در مزدوج:</b> صورت و مخرج را در $\sqrt{x+4}+2$ ضرب می‌کنیم. صورت: $(\sqrt{x+4})^2-2^2=x+4-4=x$.</li><li><b>ساده‌سازی:</b> $\dfrac{x}{x(\sqrt{x+4}+2)}=\dfrac1{\sqrt{x+4}+2}$.</li><li><b>حد:</b> $\dfrac1{2+2}=\dfrac14$.</li></ol></div></div>
+<div class="ex"><div>رفتار فعالیت $A(t)=A_0e^{-\lambda t}$ را وقتی $t\to\infty$ بررسی کنید.</div>
+<div class="sol">چون $\lambda>0$، توان به $-\infty$ می‌رود و $e^{-\lambda t}\to0$. پس $A\to0$؛ ماده در بلندمدت تقریباً به صفر می‌رسد ولی در زمان محدود دقیقاً صفر نمی‌شود.</div></div>
+<div class="pr"><b>تمرین‌های فصل ۵</b>
+<ol class="exl">
+<li>مقدار $\lim_{x\to3}\frac{x^2-9}{x-3}$ را بیابید.</li>
+<li>مقدار $\lim_{x\to0}\frac{\sin3x}{2x}$ را بیابید.</li>
+<li>مقدار $\lim_{x\to\infty}\frac{5x^2-x}{2x^2+3}$ را بیابید.</li>
+<li>مقدار $\lim_{x\to0}\frac{\sqrt{x+9}-3}{x}$ را بیابید.</li>
+<li>مقدار $\lim_{n\to\infty}\left(1+\frac2n\right)^n$ را بیابید.</li>
+<li>عدد $k$ را چنان بیابید که تابع $f(x)=\frac{x^2-1}{x-1}$ برای $x\neq1$ و $f(1)=k$ پیوسته باشد.</li>
+</ol></div>
+<details><summary>پاسخ تمرین‌های فصل ۵</summary><ol class="exl">
+<li>$\lim(x+3)=6$.</li>
+<li>$\frac32$.</li>
+<li>$\frac52$.</li>
+<li>مزدوج: $\frac{1}{\sqrt{x+9}+3}\to\frac16$.</li>
+<li>$\left(1+\frac{2}{n}\right)^n=\left[\left(1+\frac{2}{n}\right)^{n/2}\right]^2\to e^2$.</li>
+<li>$\lim_{x\to1}(x+1)=2$ پس $k=2$.</li>
+</ol></details>
+
+<!-- ================= 6 ================= -->
+<div class="nt"><ul><li><b>نمودار تصمیم برای حد:</b> ابتدا جای‌گذاری کنید. اگر عدد معین آمد تمام است. اگر $\frac00$ بود: تجزیه، مزدوج یا فرمول‌های $\frac{\sin u}u$. اگر $\frac\infty\infty$ بود: تقسیم بر بزرگ‌ترین توان.</li><li><b>حد یک‌طرفه:</b> حد وقتی هست که حد چپ و راست برابر باشند: $\lim_{x\to a^-}f=\lim_{x\to a^+}f$.</li><li><b>پیوستگی در $a$:</b> سه شرط: $f(a)$ تعریف شده باشد، $\lim_{x\to a}f$ وجود داشته باشد، و این دو برابر باشند.</li></ul></div>
+<h2 id="c6">فصل ۶: مشتق</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>فعالیت «همین لحظه» با چه سرعتی در حال کم شدن است؟<b>در پایان فصل می‌توانید</b>مشتق را آهنگ لحظه‌ای بدانید و قاعده‌های آن را به کار ببرید.</div>
+<p>فرض کنید فعالیت یک ماده را در دو زمان نزدیک اندازه گرفته‌ایم. نسبت تغییر فعالیت به تغییر زمان، «آهنگ متوسط» است. اگر فاصله زمانی را به صفر برسانیم، آهنگ «لحظه‌ای» به دست می‌آید که همان مشتق است. از نظر هندسی، مشتق در یک نقطه برابر شیب خط مماس بر نمودار در آن نقطه است.</p>
+<div class="df">
+\begin{equation}f'(x)=\frac{df}{dx}=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\label{eq:der}\end{equation}
+</div>
+<button class="tb" data-k="der">🖊 توضیح روی تخته: تعریف مشتق</button>
+<figure><div id="f9"></div><figcaption>نمودار $f=x^2$؛ خط سبز (قاطع) آهنگ متوسط بین دو نقطه را نشان می‌دهد و با نزدیک شدن نقطه دوم به اولی به خط قرمز (مماس، شیب ۲) میل می‌کند.</figcaption></figure>
+<div class="th"><b>مشتق توابع پایه</b>
+\begin{align}
+(c)'&=0,\qquad (x^n)'=nx^{n-1}\label{eq:d0}\\
+(e^{kx})'&=ke^{kx},\qquad (\ln x)'=\frac1x\label{eq:d1}\\
+(\sin x)'&=\cos x,\qquad (\cos x)'=-\sin x\label{eq:d2}
+\end{align}
+<b>قواعد مشتق‌گیری</b>
+\begin{align}
+(cf)'&=c\,f',\qquad (f\pm g)'=f'\pm g'\label{eq:dlin}\\
+(fg)'&=f'g+fg'\label{eq:prod}\\
+\left(\frac fg\right)'&=\frac{f'g-fg'}{g^2}\label{eq:quot}\\
+[f(g(x))]'&=f'(g(x))\cdot g'(x)\label{eq:chain}
+\end{align}
+</div>
+<button class="tb" data-k="chain">🖊 توضیح روی تخته: قاعدهٔ زنجیره‌ای</button>
+<button class="tb" data-k="prod">🖊 توضیح روی تخته: قاعدهٔ ضرب</button>
+<div class="nt"><p>در \eqref{eq:chain} ابتدا مشتق تابع «بیرونی» را می‌گیریم و آن را در مشتق تابع «درونی» ضرب می‌کنیم. مثلاً در $e^{-0.2x^2}$ تابع بیرونی $e^u$ و درونی $u=-0.2x^2$ است.</p></div>
+<div class="ex"><div>مشتق $f=x^3-4x+7$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>قاعدهٔ توان:</b> $(x^n)'=nx^{n-1}$ را جمله‌به‌جمله به‌کار می‌بریم.</li><li>$(x^3)'=3x^2$ ، $(4x)'=4$ ، $(7)'=0$ (مشتق ثابت صفر است).</li><li><b>نتیجه:</b> $f'(x)=3x^2-4$.</li></ol></div></div>
+<div class="ex"><div>مشتق $f=x^2e^{-x}$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>تشخیص:</b> ضرب دو تابع است، پس قاعدهٔ ضرب $(uv)'=u'v+uv'$.</li><li><b>انتخاب:</b> $u=x^2\Rightarrow u'=2x$ ؛ $v=e^{-x}\Rightarrow v'=-e^{-x}$ (قاعدهٔ زنجیره‌ای).</li><li><b>جای‌گذاری:</b> $2xe^{-x}+x^2(-e^{-x})$.</li><li><b>فاکتور:</b> $f'=x(2-x)e^{-x}$.</li></ol></div></div>
+<div class="ex"><div>مشتق $f=\dfrac{x^2+1}{x-1}$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>قاعدهٔ خارج‌قسمت:</b> $\left(\frac uv\right)'=\dfrac{u'v-uv'}{v^2}$.</li><li><b>اجزا:</b> $u=x^2+1,\ u'=2x$ ؛ $v=x-1,\ v'=1$.</li><li><b>صورت:</b> $2x(x-1)-(x^2+1)=2x^2-2x-x^2-1=x^2-2x-1$.</li><li><b>نتیجه:</b> $f'=\dfrac{x^2-2x-1}{(x-1)^2}$.</li></ol></div></div>
+<div class="ex"><div>مشتق $f=e^{-0.2x^2}$ و $g=\ln(3x+1)$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>f — زنجیره‌ای:</b> تابع بیرونی $e^{u}$ و درونی $u=-0.2x^2$. مشتق: $e^{u}\cdot u'$ با $u'=-0.4x$.</li><li><b>نتیجه f:</b> $f'=-0.4x\,e^{-0.2x^2}$.</li><li><b>g:</b> بیرونی $\ln u$ با مشتق $\frac1u$ و درونی $u=3x+1$ با مشتق ۳: $g'=\dfrac{3}{3x+1}$.</li></ol></div></div>
+<div class="ex"><div>معادله خط مماس بر $f=x^2$ در $x=1$ را بنویسید.</div>
+<div class="sol"><ol class="exl"><li><b>نقطهٔ تماس:</b> $f(1)=1$ یعنی $(1,1)$.</li><li><b>شیب مماس = مشتق:</b> $f'=2x\Rightarrow f'(1)=2$.</li><li><b>معادله:</b> $y-1=2(x-1)\Rightarrow y=2x-1$.</li></ol></div></div>
+<div class="ex"><div>نشان دهید برای $A=A_0e^{-\lambda t}$ آهنگ تغییر فعالیت متناسب با خود فعالیت است و برای $\lambda=0.1\ \text{h}^{-1}$ و $A=50$ MBq آن را حساب کنید.</div>
+<div class="sol">از \eqref{eq:d1} و \eqref{eq:chain}:
+\begin{equation}\frac{dA}{dt}=-\lambda A_0e^{-\lambda t}=-\lambda A\label{eq:decay}\end{equation}
+پس آهنگ کاهش $0.1\times50=5$ MBq بر ساعت است. علامت منفی یعنی فعالیت در حال کاهش است.</div></div>
+<div class="wr"><p>خطای رایج: مشتق $e^{x^2}$ را برابر $e^{x^2}$ یا $2xe^{x}$ می‌نویسند. درست آن است که قاعده زنجیره‌ای اعمال شود: $2x\,e^{x^2}$.</p></div>
+<div class="pr"><b>تمرین‌های فصل ۶</b>
+<ol class="exl">
+<li>مشتق $f=x^3-4x+7$ و $g=x\ln x$ را بنویسید.</li>
+<li>مشتق $f=\dfrac{x+1}{x-2}$ را بنویسید.</li>
+<li>مشتق $f=e^{-3x^2}$ را بنویسید.</li>
+<li>مشتق $f=\ln(5x^2+1)$ را بنویسید.</li>
+<li>مشتق $f=x^2\sin x$ را بنویسید.</li>
+<li>معادله خط مماس بر $f=x^2$ در $x=3$ را بنویسید.</li>
+</ol></div>
+<details><summary>پاسخ تمرین‌های فصل ۶</summary><ol class="exl">
+<li>$f'=3x^2-4$ ؛ $g'=\ln x+1$.</li>
+<li>$\frac{-3}{(x-2)^2}$.</li>
+<li>$-6x\,e^{-3x^2}$.</li>
+<li>$\frac{10x}{5x^2+1}$.</li>
+<li>$2x\sin x+x^2\cos x$.</li>
+<li>$y=6x-9$.</li>
+</ol></details>
+
+<!-- ================= 7 ================= -->
+<div class="nt"><ul><li><b>جدول مشتق‌های پایه:</b> $(x^n)'=nx^{n-1}$، $(e^x)'=e^x$، $(\ln x)'=\frac1x$، $(\sin x)'=\cos x$، $(\cos x)'=-\sin x$.</li><li><b>انتخاب قاعده:</b> جمع ← جمله‌به‌جمله؛ حاصل‌ضرب ← قاعدهٔ ضرب؛ کسر ← قاعدهٔ خارج‌قسمت؛ «تابع درون تابع» ← زنجیره‌ای (از بیرون به درون مشتق بگیرید و ضرب کنید).</li><li><b>دو معنا:</b> مشتق یعنی شیب مماس و یعنی آهنگ لحظه‌ای تغییر؛ یکای آن «یکای $y$ بر یکای $x$» است.</li></ul></div>
+<h2 id="c7">فصل ۷: کاربردهای مشتق</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>چند ساعت پس از تزریق، بهترین زمان تصویربرداری است؟<b>در پایان فصل می‌توانید</b>بیشینه و کمینه را پیدا کنید و مسئلهٔ بهینه‌سازی حل کنید.</div>
+<p>علامت مشتق جهت تغییر تابع را نشان می‌دهد: اگر $f'>0$ تابع صعودی و اگر $f'&lt;0$ نزولی است. در نقطه‌ای که $f'=0$ شیب افقی است و آنجا احتمالاً بیشینه یا کمینه موضعی داریم. چنین نقاطی را «نقاط بحرانی» می‌نامیم. برای تشخیص نوع آن از مشتق دوم کمک می‌گیریم که «تقعر» نمودار را نشان می‌دهد.</p>
+<div class="th">
+\begin{equation}f'(x_0)=0\ \Rightarrow\ \begin{cases}f''(x_0)<0 & \text{local max}\\ f''(x_0)>0 & \text{local min}\end{cases}\label{eq:opt}\end{equation}<p>اگر $f''(x_0)&lt;0$ نقطه، بیشینهٔ موضعی (local max) و اگر $f''(x_0)>0$ کمینهٔ موضعی (local min) است.</p>
+</div>
+<figure><div id="f10"></div><figcaption>تابع $x^3-3x$: بیشینه موضعی در $x=-1$ و کمینه موضعی در $x=1$؛ در این نقاط مماس افقی است.</figcaption></figure>
+<div class="ex"><div>بازه‌های صعودی و نزولی و نقاط اکسترمم $f=x^3-3x$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>مشتق:</b> $f'=3x^2-3=3(x-1)(x+1)$.</li><li><b>نقاط بحرانی:</b> $f'=0\Rightarrow x=\pm1$.</li><li><b>علامت $f'$:</b> $x=-2$: $3(3)>0$ مثبت؛ $x=0$: $-3&lt;0$ منفی؛ $x=2$: $9>0$ مثبت. پس صعودی در $(-\infty,-1)$ و $(1,\infty)$ و نزولی در $(-1,1)$.</li><li><b>نوع:</b> علامت از $+$ به $-$ در $x=-1$: بیشینه با $f(-1)=2$. از $-$ به $+$ در $x=1$: کمینه با $f(1)=-2$. (با مشتق دوم $f''=6x$ هم همین‌طور است.)</li></ol></div></div>
+<h3>مسائل بهینه‌سازی</h3>
+<p>روش کلی: (۱) کمیتی را که باید بیشینه یا کمینه شود بر حسب یک متغیر بنویسید؛ (۲) مشتق بگیرید و برابر صفر قرار دهید؛ (۳) نوع نقطه را بررسی کنید؛ (۴) جواب را در شرایط مسئله وارسی کنید.</p>
+<figure><div id="f11"></div><figcaption>مساحت میدان مستطیلی با محیط ۴۰ بر حسب عرض: بیشینه در $x=10$ (مربع) رخ می‌دهد.</figcaption></figure>
+<div class="ex"><div>محیط میدان مستطیلی یک کلیماتور ۴۰ سانتی‌متر است. ابعاد با بیشینه مساحت را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>متغیر:</b> عرض $x$ ؛ چون $2x+2\ell=40$ طول $\ell=20-x$ است.</li><li><b>تابع هدف:</b> $A(x)=x(20-x)=20x-x^2$.</li><li><b>مشتق صفر:</b> $A'=20-2x=0\Rightarrow x=10$.</li><li><b>نوع:</b> $A''=-2&lt;0$ پس بیشینه است. ابعاد $10\times10$ (مربع) و $A=100\ \text{cm}^2$.</li></ol></div></div>
+<div class="ex"><div>از یک ورقه مربعی ۱۲ در ۱۲ سانتی‌متر، چهار مربع هم‌اندازه به ضلع $x$ از گوشه‌ها بریده و جعبه بدون سرپوش می‌سازیم. بیشینه حجم کدام است؟</div>
+<div class="sol">ابعاد جعبه $(12-2x)\times(12-2x)\times x$ پس $V=x(12-2x)^2$. $V'=(12-2x)^2+x\cdot2(12-2x)(-2)=(12-2x)(12-6x)$. ریشه‌ها: $x=6$ (حجم صفر) و $x=2$. با $x=2$ داریم $V=2\times8^2=128$ cm³ که بیشینه است.</div></div>
+<div class="ex"><div>غلظت یک ماده حاجب در خون از رابطه $C(t)=t\,e^{-0.5t}$ پیروی می‌کند. در چه زمانی غلظت بیشینه است؟</div>
+<div class="sol">$C'=e^{-0.5t}+t(-0.5)e^{-0.5t}=e^{-0.5t}(1-0.5t)$. چون $e^{-0.5t}>0$، شرط $C'=0$ نتیجه می‌دهد $t=2$. پیش از ۲ مشتق مثبت و پس از آن منفی است، پس بیشینه $C(2)=\frac{2}{e}\approx0.74$ است. این نوع مدل برای تعیین زمان بهینه تصویربرداری پس از تزریق به کار می‌آید.</div></div>
+<div class="ex"><div>کمینه $f=x+\dfrac4x$ را برای $x>0$ بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>مشتق:</b> $f'=1-\dfrac4{x^2}$.</li><li><b>صفر کردن:</b> $x^2=4$ و چون $x>0$ فقط $x=2$.</li><li><b>مشتق دوم:</b> $f''=\dfrac8{x^3}>0$ پس کمینه است؛ $f(2)=2+2=4$.</li></ol></div></div>
+<div class="pr"><b>تمرین‌های فصل ۷</b>
+<ol class="exl">
+<li>بازه‌های صعودی $f=x^3-12x$ را بیابید.</li>
+<li>مستطیلی با محیط ۶۰ بیشترین مساحت را با چه ابعادی دارد؟</li>
+<li>کمینه $f=x+\frac9x$ برای $x>0$ را بیابید.</li>
+<li>نقطه عطف $f=x^3-6x^2$ را بیابید (جایی که $f''$ تغییر علامت می‌دهد).</li>
+<li>بیشینه $C(t)=t\,e^{-0.25t}$ را بیابید.</li>
+<li>در مسئله جعبه فصل، ورقه ۱۸ در ۱۸ باشد. $x$ بهینه چقدر است؟</li>
+</ol></div>
+<details><summary>پاسخ تمرین‌های فصل ۷</summary><ol class="exl">
+<li>$x&lt;-2$ و $x>2$.</li>
+<li>مربع $15\times15$ با مساحت ۲۲۵.</li>
+<li>$x=3$ و مقدار کمینه ۶.</li>
+<li>$f''=6x-12=0\Rightarrow x=2$.</li>
+<li>$t=4$ و مقدار $\frac4e\approx1.47$.</li>
+<li>$V'=(18-2x)(18-6x)=0\Rightarrow x=3$ ؛ $V=3\times12^2=432$.</li>
+</ol></details>
+
+<!-- ================= 8 ================= -->
+<div class="nt"><ul><li><b>روش شش‌مرحله‌ای بهینه‌سازی:</b> (۱) شکل بکشید؛ (۲) کمیت هدف را بنویسید؛ (۳) قید را به کمک یک متغیر حذف کنید؛ (۴) $f'=0$؛ (۵) با آزمون مشتق دوم یا علامت $f'$ نوع را تعیین کنید؛ (۶) به سؤال (با یکا) پاسخ دهید.</li><li><b>رسم نمودار:</b> دامنه، تقاطع‌ها، نقاط بحرانی و علامت $f'$، علامت $f''$ (تقعر)، رفتار در بی‌نهایت.</li><li><b>نقطهٔ عطف:</b> جایی که $f''$ علامت عوض کند (تقعر تغییر کند)، نه هر جا $f''=0$.</li></ul></div>
+<h2 id="c8">فصل ۸: انتگرال</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>اگر آهنگ دوز مدام تغییر کند، دوز کل را چطور حساب کنیم؟<b>در پایان فصل می‌توانید</b>انتگرال را جمعِ پیوسته بدانید و مساحت و میانگین را حساب کنید.</div>
+<p>انتگرال دو چهره دارد. چهره اول «پادمشتق» است: تابع $F$ که مشتقش $f$ باشد. چهره دوم «مساحت زیر نمودار» است که مقدار تجمعی را می‌دهد: اگر $f(t)$ آهنگ دریافت دوز باشد، مساحت زیر آن در یک بازه، دوز کل دریافتی است. شگفت‌انگیز اینکه این دو یکی هستند (قضیه اساسی حساب).</p>
+<div class="th"><b>انتگرال‌های پایه</b>
+\begin{align}
+\int x^n\,dx&=\frac{x^{n+1}}{n+1}+C\quad(n\ne-1),\qquad \int\frac{dx}{x}=\ln|x|+C\label{eq:i1}\\
+\int e^{kx}dx&=\frac{e^{kx}}{k}+C,\qquad \int\sin x\,dx=-\cos x+C,\qquad \int\cos x\,dx=\sin x+C\label{eq:i2}
+\end{align}
+<b>قضیه اساسی حساب</b> (با شرط $F'=f$) و مقدار میانگین تابع روی $[a,b]$:
+\begin{align}
+\int_a^b f(x)\,dx&=F(b)-F(a)\label{eq:ftc}\\
+\bar f&=\frac1{b-a}\int_a^b f(x)\,dx\label{eq:avg}
+\end{align}
+</div>
+<button class="tb" data-k="ftc">🖊 توضیح روی تخته: قضیهٔ اساسی حساب</button>
+<figure><div id="f12"></div><figcaption>تقریب مساحت زیر $y=x^2$ روی $[0,3]$ با ۶ مستطیل (مجموع ریمان). با زیاد شدن تعداد مستطیل‌ها مجموع به انتگرال معین یعنی ۹ نزدیک می‌شود (اینجا ۱۱٫۳۷۵).</figcaption></figure>
+<h3>روش جانشانی و جزء‌به‌جزء</h3>
+<div class="th">
+اگر $u=g(x)$ باشد:
+\begin{equation}\int f(g(x))\,g'(x)\,dx=\int f(u)\,du\label{eq:sub}\end{equation}
+انتگرال‌گیری جزء‌به‌جزء (از قاعده ضرب مشتق به دست می‌آید):
+\begin{equation}\int u\,dv=uv-\int v\,du\label{eq:parts}\end{equation}
+</div>
+<button class="tb" data-k="parts">🖊 توضیح روی تخته: جزء‌به‌جزء</button>
+<div class="ex"><div>$\int(3x^2+2x+1)\,dx$ و $\int_0^2 3x^2\,dx$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>نامعین:</b> هر جمله جدا: $\int3x^2=x^3$ ، $\int2x=x^2$ ، $\int1=x$. پس $x^3+x^2+x+C$.</li><li><b>معین:</b> پاد‌مشتق $x^3$ است. $\left[x^3\right]_0^2=F(2)-F(0)=8-0=8$.</li></ol></div></div>
+<div class="ex"><div>$\int 2x\,e^{x^2}dx$ را حساب کنید.</div>
+<div class="sol"><ol class="exl"><li><b>جانشانی:</b> درون‌تابع را $u=x^2$ بگیرید.</li><li><b>دیفرانسیل:</b> $du=2x\,dx$ — دقیقاً همان $2x\,dx$ در انتگرال.</li><li><b>بازنویسی:</b> $\int e^u\,du=e^u+C$ و بازگشت به $x$: $e^{x^2}+C$. (بررسی با مشتق‌گیری از جواب.)</li></ol></div></div>
+<div class="ex"><div>$\int x\,e^{x}dx$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>قاعدهٔ جزء‌به‌جزء:</b> $\int u\,dv=uv-\int v\,du$.</li><li><b>انتخاب:</b> $u=x$ (با مشتق‌گیری ساده می‌شود) و $dv=e^x dx$ ؛ پس $du=dx$ و $v=e^x$.</li><li><b>اعمال:</b> $xe^x-\int e^x dx=xe^x-e^x+C$.</li><li><b>نتیجه:</b> $e^x(x-1)+C$. بررسی: مشتق آن $e^x(x-1)+e^x=xe^x$ ✓.</li></ol></div></div>
+<div class="ex"><div>مساحت ناحیه بین خط $y=x$ و سهمی $y=x^2$ را بیابید.</div>
+<div class="sol"><ol class="exl"><li><b>نقاط برخورد:</b> $x=x^2\Rightarrow x(x-1)=0$ پس $x=0$ و $x=1$.</li><li><b>کدام بالاتر است؟</b> در $x=0.5$: $0.5>0.25$ پس خط بالای سهمی است.</li><li><b>انتگرال:</b> $\int_0^1(x-x^2)dx=\left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1=\frac12-\frac13=\frac16$.</li></ol></div></div>
+<div class="ex"><div>مقدار میانگین $\sin x$ روی $[0,\pi]$ چقدر است؟</div>
+<div class="sol"><ol class="exl"><li><b>فرمول:</b> $\bar f=\dfrac1{b-a}\int_a^bf\,dx$.</li><li><b>انتگرال:</b> $\int_0^\pi\sin x\,dx=[-\cos x]_0^\pi=1-(-1)=2$.</li><li><b>تقسیم بر طول بازه:</b> $\bar f=\dfrac{2}{\pi}\approx0.637$.</li></ol></div></div>
+<h3>کاربرد: مقدار تجمعی واپاشی</h3>
+<figure><div id="f13"></div><figcaption>مساحت زیر منحنی $A=100e^{-0.2t}$ برابر کل واپاشی‌های رخ‌داده است و به ۵۰۰ نزدیک می‌شود.</figcaption></figure>
+<div class="ex"><div>تعداد کل واپاشی‌ها از $t=0$ تا بی‌نهایت را برای $A=A_0e^{-\lambda t}$ بیابید.</div>
+<div class="sol">انتگرال ناسره را به صورت حد می‌نویسیم:
+\begin{equation}\int_0^\infty A_0e^{-\lambda t}dt=\lim_{b\to\infty}\left[-\frac{A_0}{\lambda}e^{-\lambda t}\right]_0^b=\frac{A_0}{\lambda}\label{eq:tot}\end{equation}
+برای $A_0=100,\ \lambda=0.2$ مقدار برابر ۵۰۰ است. در پزشکی هسته‌ای، این مقدار («فعالیت تجمعی») مبنای محاسبه دوز بافت است.</div></div>
+<div class="ex"><div>میانگین فعالیت در نخستین نیمه‌عمر $T$ را بیابید.</div>
+<div class="sol">از \eqref{eq:avg}: $\bar A=\frac1T\int_0^TA_0e^{-\lambda t}dt=\frac{A_0(1-e^{-\lambda T})}{\lambda T}$. چون $\lambda T=\ln2$ و $e^{-\lambda T}=\frac12$ نتیجه می‌شود $\bar A=\frac{0.5A_0}{\ln2}\approx0.72A_0$.</div></div>
+<div class="pr"><b>تمرین‌های فصل ۸</b>
+<ol class="exl">
+<li>$\int(4x^3-6x)\,dx$ را بیابید.</li>
+<li>$\int_0^3(2x+1)\,dx$ را حساب کنید.</li>
+<li>$\int_1^e\frac{dx}{x}$ را حساب کنید.</li>
+<li>$\int x\,e^{x^2}dx$ را حساب کنید.</li>
+<li>$\int_0^{\pi/2}\cos x\,dx$ را حساب کنید.</li>
+<li>مساحت ناحیه بین $y=2x$ و $y=x^2$ را بیابید.</li>
+<li>$\int x\,e^{2x}dx$ را حساب کنید.</li>
+<li>$\int_0^\infty50e^{-0.5t}dt$ را حساب کنید.</li>
+</ol></div>
+<details><summary>پاسخ تمرین‌های فصل ۸</summary><ol class="exl">
+<li>$x^4-3x^2+C$.</li>
+<li>$[x^2+x]_0^3=12$.</li>
+<li>$[\ln x]_1^e=1$.</li>
+<li>$u=x^2$ ؛ $\frac12e^{x^2}+C$.</li>
+<li>۱.</li>
+<li>$\frac43$.</li>
+<li>$\frac{(2x-1)e^{2x}}{4}+C$.</li>
+<li>$\frac{50}{0.5}=100$.</li>
+</ol></details>
+
+<!-- ================= 9 ================= -->
+<div class="nt"><ul><li><b>انتخاب روش:</b> اگر یک تابع و مشتقش (تا ضریب) در انتگرال هست ← جانشانی؛ اگر حاصل‌ضرب دو تابع غیرمرتبط (چندجمله‌ای × نمایی/سینوسی) است ← جزء‌به‌جزء با انتخاب $u$ چندجمله‌ای.</li><li><b>خواص معین:</b> $\int_a^bf=-\int_b^af$ و $\int_a^bf=\int_a^cf+\int_c^bf$.</li><li><b>مساحت:</b> انتگرال، مساحت «علامت‌دار» است؛ زیر محور $x$ منفی حساب می‌شود. برای مساحت واقعی هر بخش را جدا کنید.</li><li><b>همیشه بررسی کنید:</b> از جواب نامعین مشتق بگیرید؛ باید به تابع زیر انتگرال برگردید.</li></ul></div>
+<h2 id="c9">فصل ۹: مدل‌های کاربردی در رادیولوژی</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>برای کم کردن دوز خودتان، دور شدن مؤثرتر است یا حفاظ؟<b>در پایان فصل می‌توانید</b>قوانین واپاشی، تضعیف و عکس مجذور فاصله را با هم به کار ببرید.</div>
+<p>اکنون همه ابزارها آماده‌اند. سه قانون زیر، پایه محاسبات روزمره در تصویربرداری و حفاظت در برابر پرتو هستند.</p>
+<h3>۹-۱ قانون واپاشی رادیواکتیو</h3>
+<p>در هر لحظه، آهنگ واپاشی متناسب با تعداد هسته‌های باقی‌مانده است، یعنی $\frac{dN}{dt}=-\lambda N$. جواب این معادله (که در فصل ۶ دیدیم) تابع نمایی زیر است. نیمه‌عمر $T_{1/2}$ زمانی است که فعالیت نصف می‌شود.</p>
+<div class="th">
+\begin{align}
+N(t)&=N_0\,e^{-\lambda t}\label{eq:N}\\
+\lambda&=\frac{\ln2}{T_{1/2}},\qquad \tau=\frac1\lambda=\frac{T_{1/2}}{\ln2}\approx1.44\,T_{1/2}\label{eq:lam}\\
+A(t)&=A_0\left(\frac12\right)^{t/T_{1/2}}\label{eq:half}\\
+\tilde A&=\int_0^\infty A(t)\,dt=\frac{A_0}{\lambda}=1.443\,A_0\,T_{1/2}\label{eq:cum}\\
+\frac{1}{T_{\text{eff}}}&=\frac1{T_{\text{phys}}}+\frac1{T_{\text{bio}}}\label{eq:eff}
+\end{align}
+در \eqref{eq:N} همان $A$ و $N$ متناسب‌اند؛ $\tau$ میانگین عمر و $\tilde A$ فعالیت تجمعی و $T_{\text{eff}}$ نیمه‌عمر مؤثر است (ترکیب افت فیزیکی و دفع بیولوژیک).
+</div>
+<button class="tb" data-k="eff">🖊 توضیح روی تخته: نیمه‌عمر مؤثر</button>
+<button class="tb" data-k="half">🖊 توضیح روی تخته: فرمول نیمه‌عمر</button>
+<button class="tb" data-k="N">🖊 توضیح روی تخته: واپاشی</button>
+<div class="ex"><div>فعالیت اولیه $^{99m}$Tc برابر ۶۰۰ MBq و نیمه‌عمر آن ۶ ساعت است. فعالیت پس از ۲۴ ساعت و ثابت واپاشی را بیابید.</div>
+<div class="sol">ابتدا $\frac{24}{6}=4$ نیمه‌عمر گذشته است. طبق \eqref{eq:half}: $A=600\times2^{-4}=37.5$ MBq. با \eqref{eq:lam}: $\lambda=\frac{0.693}{6}=0.1155\ \text{h}^{-1}$ و $\tau=8.66$ h.</div></div>
+<div class="ex"><div>چند ساعت طول می‌کشد تا فعالیت $^{99m}$Tc به ۱٪ مقدار اولیه برسد؟</div>
+<div class="sol">$e^{-\lambda t}=0.01\Rightarrow t=\frac{\ln100}{\lambda}=\frac{4.605}{0.1155}\approx39.9$ ساعت. (حدوداً ۶٫۶ نیمه‌عمر.)</div></div>
+<div class="ex"><div>نیمه‌عمر فیزیکی یک رادیودارو ۶ ساعت و نیمه‌عمر بیولوژیک آن در بدن ۲۴ ساعت است. نیمه‌عمر مؤثر چقدر است؟</div>
+<div class="sol">طبق \eqref{eq:eff}: $\frac1{T_{\text{eff}}}=\frac16+\frac1{24}=\frac{5}{24}\Rightarrow T_{\text{eff}}=4.8$ ساعت. همیشه $T_{\text{eff}}$ از هر دو نیمه‌عمر کوچکتر است.</div></div>
+<div class="ex"><div>فعالیت تجمعی ۳۰۰ MBq از ماده‌ای با نیمه‌عمر ۶ ساعت را بیابید.</div>
+<div class="sol">طبق \eqref{eq:cum}: $\tilde A=1.443\times300\times6\approx2597$ MBq·h. این مقدار در فرمول‌های دوزیمتری داخلی به‌کار می‌رود.</div></div>
+<h3>۹-۲ تضعیف پرتو در ماده</h3>
+<p>وقتی باریکه پرتو X یا گاما از ماده می‌گذرد، بخشی از آن جذب یا پراکنده می‌شود. اگر هر لایه نازک، درصد ثابتی از پرتو رسیده را کم کند، شدت به صورت نمایی کاهش می‌یابد. «لایه نیم‌کاهنده» (HVL) ضخامتی است که شدت را نصف می‌کند و «لایه ده‌کاهنده» (TVL) ضخامتی است که شدت را به یک‌دهم می‌رساند.</p>
+<div class="th">
+\begin{align}
+I(x)&=I_0\,e^{-\mu x}\label{eq:att}\\
+\text{HVL}&=\frac{\ln2}{\mu},\qquad \text{TVL}=\frac{\ln10}{\mu}\label{eq:hvl}\\
+I&=I_0\,e^{-(\mu_1x_1+\mu_2x_2+\cdots)}\label{eq:layers}
+\end{align}
+در \eqref{eq:layers} پرتو از چند لایه با ضرایب و ضخامت‌های متفاوت می‌گذرد (مثل بافت و سپس سرب).
+</div>
+<button class="tb" data-k="hvl">🖊 توضیح روی تخته: لایهٔ نیم‌کاهنده</button>
+<button class="tb" data-k="att">🖊 توضیح روی تخته: تضعیف پرتو</button>
+<figure><div id="f14"></div><figcaption>تضعیف پرتو با $\mu=0.693\ \text{cm}^{-1}$؛ در هر $\text{HVL}=1$ سانتی‌متر شدت نصف می‌شود.</figcaption></figure>
+<div class="ex"><div>ضریب تضعیف یک مادهٔ حفاظ (فرضی) برای انرژی‌ای مشخص $0.693\ \text{cm}^{-1}$ است. HVL و TVL را بیابید و بگویید پس از عبور از ۳ سانتی‌متر چه کسری از پرتو باقی می‌ماند.</div>
+<div class="sol">طبق \eqref{eq:hvl}: $\text{HVL}=\frac{0.693}{0.693}=1$ cm و $\text{TVL}=\frac{2.303}{0.693}=3.32$ cm. طبق \eqref{eq:att}: $\frac{I}{I_0}=e^{-0.693\times3}=e^{-2.079}=\frac18$ که با ۳ نیم‌لایه سازگار است.</div></div>
+<div class="ex"><div>چه ضخامتی از ماده‌ای با $\mu=0.35\ \text{cm}^{-1}$ شدت پرتو را به ۱۰٪ می‌رساند؟</div>
+<div class="sol">$e^{-0.35x}=0.1\Rightarrow x=\frac{\ln10}{0.35}=6.58$ cm (همان TVL).</div></div>
+<div class="ex"><div>پرتو از لایه‌ای با $\mu_1=0.8\ \text{cm}^{-1}$ و ضخامت ۱ cm و سپس لایه‌ای با $\mu_2=0.05\ \text{cm}^{-1}$ و ضخامت ۸ cm می‌گذرد. چند درصد پرتو عبور می‌کند؟</div>
+<div class="sol">طبق \eqref{eq:layers}: توان $=0.8\times1+0.05\times8=1.2$ و $e^{-1.2}\approx0.301$، یعنی حدود ۳۰٫۱٪.</div></div>
+<h3>۹-۳ قانون عکس مجذور فاصله</h3>
+<p>برای یک منبع نقطه‌ای و با چشم‌پوشی از جذب و پراکندگی در مسیر، پرتو در همه جهات پخش می‌شود. وقتی فاصله دو برابر شود، همان مقدار پرتو روی سطحی چهار برابر پخش می‌شود و شدت یک‌چهارم می‌گردد. این اصل ساده، مهم‌ترین عامل کاهش دوز با دور شدن از منبع است.</p>
+<div class="th">
+\begin{equation}I\propto\frac1{d^2}\quad\Longleftrightarrow\quad I_1\,d_1^2=I_2\,d_2^2\label{eq:inv}\end{equation}
+</div>
+<button class="tb" data-k="inv">🖊 توضیح روی تخته: عکس مجذور فاصله</button>
+<figure>
+<svg viewBox="0 0 430 190" style="max-width:520px">
+<g style="stroke:var(--fg);fill:none;stroke-width:1.4">
+<line x1="25" y1="95" x2="190" y2="73"/><line x1="25" y1="95" x2="190" y2="117"/>
+<line x1="25" y1="95" x2="355" y2="51"/><line x1="25" y1="95" x2="355" y2="139"/>
+<line x1="190" y1="73" x2="190" y2="117" style="stroke:#d9534f;stroke-width:4"/>
+<line x1="355" y1="51" x2="355" y2="139" style="stroke:#3c9a5f;stroke-width:4"/></g>
+<circle cx="25" cy="95" r="6" style="fill:var(--ac)"/>
+<g class="lb" style="fill:var(--fg)">
+<text x="2" y="125">منبع</text><text x="85" y="170">فاصله d</text><text x="250" y="170">فاصله 2d</text>
+<text x="170" y="58" style="fill:#d9534f">سطح A</text><text x="318" y="36" style="fill:#3c9a5f">سطح 4A</text>
+<text x="170" y="136" style="fill:#d9534f">شدت I</text><text x="318" y="158" style="fill:#3c9a5f">شدت I/4</text></g>
+</svg>
+<figcaption>برش جانبی از باریکه واگرا: در فاصله دو برابر، ضلع سطح دو برابر و مساحت آن چهار برابر می‌شود.</figcaption></figure>
+<figure><div id="f15"></div><figcaption>نمودار $I=\frac{1}{d^2}$ (با $I=1$ در $d=1$): افت شدید شدت در فواصل نزدیک به منبع.</figcaption></figure>
+<div class="ex"><div>شدت پرتو در ۱ متری یک منبع ۱۰۰ mR/h است. در فاصله ۳ متری چقدر است؟</div>
+<div class="sol">طبق \eqref{eq:inv}: $I_2=\frac{I_1d_1^2}{d_2^2}=\frac{100\times1}{9}=11.1$ mR/h.</div></div>
+<div class="ex"><div>دوز در فاصله ۱۰۰ سانتی‌متری لامپ ۸ mGy است. اگر لامپ را به ۵۰ سانتی‌متر نزدیک کنیم دوز چقدر می‌شود؟</div>
+<div class="sol">$I_2=\frac{8\times100^2}{50^2}=32$ mGy؛ با نصف شدن فاصله، دوز ۴ برابر شد.</div></div>
+<div class="ex"><div>ترکیبی: پرتوکار در فاصله ۲ متری منبعی با دوز ۴۰ µSv/h کار می‌کند. با افزودن حفاظ سربی ۲ HVL و رفتن به فاصله ۴ متر دوز چقدر می‌شود؟</div>
+<div class="sol">با فاصله: $\frac{40\times2^2}{4^2}=10$. با ۲ HVL شدت یک‌چهارم می‌شود: $\frac{10}{4}=2.5$ µSv/h. یعنی دو اقدام ساده دوز را ۱۶ برابر کاهش داد.</div></div>
+
+<h3>۹-۴ نقش kVp و mAs</h3>
+<p>خروجی لامپ پرتو X تقریباً با mAs نسبت مستقیم و با مجذور kVp متناسب است (در فاصله و فیلتراسیون ثابت):</p>
+<div class="df">\begin{equation}D\propto\frac{\text{mAs}\cdot\text{kVp}^2}{d^2}\label{eq:kvp}\end{equation}</div>
+<button class="tb" data-k="kvp">🖊 توضیح روی تخته: اثر kVp و mAs</button>
+<div class="ex"><div>با ثابت ماندن بقیهٔ شرایط، kVp از ۷۰ به ۸۰ می‌رسد. خروجی تقریباً چند برابر می‌شود؟</div><div class="sol">$(80/70)^2\approx1.31$، یعنی حدود ۳۱٪ افزایش.</div></div>
+<div class="nt"><p>توان ۲ یک تقریب است و به دستگاه و فیلتر بستگی دارد. «قاعدهٔ ۱۵٪» (افزایش ۱۵ درصدی kVp تقریباً هم‌ارز دو برابر کردن mAs از نظر پرتو رسیده به گیرنده) موضوع دیگری است، چون عبور پرتو از بدن را هم در بر می‌گیرد.</p></div>
+<h3>آزمایشگاه دوز: خودتان امتحان کنید</h3>
+<div class="lab"><p>منبع نقطه‌ای با آهنگ دوز ۱۶۰ µSv/h در فاصلهٔ ۱ متر. لغزنده‌ها را جابه‌جا کنید.</p>
+<label>فاصله: <b id="ld"></b> متر<input id="sd" type="range" min="1" max="5" step="0.5" value="1"></label>
+<label>تعداد لایهٔ نیم‌کاهنده: <b id="lh"></b><input id="sh" type="range" min="0" max="5" value="0"></label>
+<label>تعداد نیمه‌عمر سپری‌شده: <b id="lt"></b><input id="st" type="range" min="0" max="5" value="0"></label>
+<output id="out"></output></div>
+<h3>تمرین‌های جامع فصل ۹</h3>
+<div class="pr"><b>تمرین‌های فصل ۹</b>
+<ol class="exl">
+<li>فعالیت $^{99m}$Tc پس از ۱۸ ساعت از مقدار اولیه ۶۰۰ MBq چقدر است؟</li>
+<li>با $\mu=0.35\ \text{cm}^{-1}$ و ضخامت ۴ سانتی‌متر چند درصد پرتو عبور می‌کند؟ HVL را هم بیابید.</li>
+<li>شدت پرتو در ۱ متری ۵۰ واحد است. در ۲٫۵ متری چقدر می‌شود؟</li>
+<li>ثابت واپاشی $^{131}$I با نیمه‌عمر ۸ روز را بیابید.</li>
+<li>برای $^{99m}$Tc چند ساعت طول می‌کشد تا فعالیت به ۱۰٪ برسد؟</li>
+<li>نیمه‌عمر مؤثر را برای $T_{\text{phys}}=8$ روز و $T_{\text{bio}}=80$ روز بیابید.</li>
+<li>نشان دهید $\frac{d}{dt}\left(N_0e^{-\lambda t}\right)=-\lambda N$ و تفسیر فیزیکی آن را بنویسید.</li>
+<li>فعالیت تجمعی ۲۰۰ MBq از $^{131}$I با نیمه‌عمر ۸ روز را بیابید.</li>
+</ol></div>
+<details><summary>پاسخ تمرین‌های فصل ۹</summary><ol class="exl">
+<li>۳ نیمه‌عمر: $600\times2^{-3}=75$ MBq.</li>
+<li>$e^{-1.4}\approx0.247$ یعنی ۲۴٫۷٪ ؛ $\text{HVL}=\frac{0.693}{0.35}\approx1.98$ cm.</li>
+<li>$\frac{50\times1}{6.25}=8$.</li>
+<li>$\lambda=\frac{0.693}{8}\approx0.0866\ \text{day}^{-1}$.</li>
+<li>$t=\frac{\ln10}{\lambda}=\frac{2.303}{0.1155}\approx19.9$ ساعت.</li>
+<li>$\frac1{T}=\frac18+\frac1{80}=\frac{11}{80}\Rightarrow T\approx7.27$ روز.</li>
+<li>با قاعده زنجیره‌ای مشتق برابر $-\lambda N_0e^{-\lambda t}=-\lambda N$ است؛ یعنی آهنگ واپاشی با تعداد هسته‌های باقی‌مانده متناسب است.</li>
+<li>$1.443\times200\times8\approx2309$ MBq·day.</li>
+</ol></details>
+
+<h3>خودآزمایی سریع</h3>
+<div id="quiz"></div>
+<!-- ================= 10 ================= -->
+<h2 id="c10">فصل ۱۰: مباحث تکمیلی منطبق بر سرفصل</h2>
+<div class="hook"><b>پرسش آغاز فصل</b>چرا قانون واپاشی شکل نمایی دارد و چگونه از یک معادلهٔ ساده به دست می‌آید؟<b>در پایان فصل می‌توانید</b>با تابع، مثلثات، تقریب تیلور، معادلهٔ دیفرانسیل ساده و مقدار میانگین کار کنید.</div>
+<h3>۱۰-۱ توابع: دامنه، برد، ترکیب و وارون</h3>
+<p>تابع قاعده‌ای است که به هر ورودی $x$ از «دامنه» دقیقاً یک خروجی $f(x)$ در «برد» نسبت می‌دهد. در تعیین دامنه سه محدودیت را بررسی کنید: مخرج صفر نشود، زیر رادیکال زوج منفی نشود و درون لگاریتم مثبت باشد. ترکیب دو تابع $(f\circ g)(x)=f(g(x))$ یعنی خروجی $g$ ورودی $f$ شود. وارون $f^{-1}$ عمل $f$ را خنثی می‌کند و نمودارش قرینهٔ نمودار $f$ نسبت به خط $y=x$ است.</p>
+<div class="th">$$f^{-1}(f(x))=x,\qquad e^{\ln x}=x,\qquad \ln(e^{x})=x$$</div>
+<div class="ex"><div>دامنهٔ $f(x)=\sqrt{x-1}$ و $g(x)=\ln(5-x)$ را بیابید و وارون $y=2x+3$ را بنویسید.</div><div class="sol">باید $x-1\ge0$ پس $x\ge1$. برای $g$ باید $5-x>0$ پس $x&lt;5$. وارون: $x=\frac{y-3}{2}$ یعنی $f^{-1}(x)=\frac{x-3}{2}$.</div></div>
+<div class="ex"><div>از $A=A_0e^{-\lambda t}$ زمان $t$ را بر حسب $A$ بنویسید.</div><div class="sol">$\frac{A}{A_0}=e^{-\lambda t}$؛ از دو طرف لگاریتم طبیعی می‌گیریم: $-\lambda t=\ln\frac{A}{A_0}$ پس $t=\frac1\lambda\ln\frac{A_0}{A}$. این رابطه زمان رسیدن فعالیت به مقدار دلخواه را می‌دهد.</div></div>
+<h3>۱۰-۲ مثلثات و رادیان</h3>
+<p>در ریاضیات، زاویه را معمولاً به رادیان می‌سنجیم: $\pi\ \text{rad}=180^\circ$ پس برای تبدیل درجه به رادیان در $\frac{\pi}{180}$ ضرب می‌کنیم. در مثلث قائم‌الزاویه، اگر $a$ ضلع مقابل زاویهٔ $\theta$، $b$ ضلع مجاور و $c$ وتر باشد، $\sin\theta=\frac{a}{c}$ و $\cos\theta=\frac{b}{c}$ و $\tan\theta=\frac{a}{b}=\frac{\sin\theta}{\cos\theta}$. کاربرد در رادیولوژی: زاویهٔ تابش در CT، و موج‌های سینوسی در سونوگرافی و MRI.</p>
+<table><tr><th>$\theta$</th><th>$0^\circ$</th><th>$30^\circ$</th><th>$45^\circ$</th><th>$60^\circ$</th><th>$90^\circ$</th></tr>
+<tr><td>$\sin\theta$</td><td>$0$</td><td>$\frac12$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac{\sqrt3}{2}$</td><td>$1$</td></tr>
+<tr><td>$\cos\theta$</td><td>$1$</td><td>$\frac{\sqrt3}{2}$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac12$</td><td>$0$</td></tr></table>
+<div class="th">$$\sin^2\theta+\cos^2\theta=1,\qquad (\sin x)'=\cos x,\quad(\cos x)'=-\sin x,\quad\int\sin x\,dx=-\cos x+C$$
+$$y=A\sin(2\pi f t+\varphi),\qquad T=\frac1f$$</div>
+<p>در موج بالا $A$ دامنه، $f$ بسامد، $T$ دوره و $\varphi$ فاز است.</p>
+<div id="m_sin"></div>
+<div class="ex"><div>زاویهٔ $75^\circ$ را به رادیان تبدیل کنید و دورهٔ موج سونوگرافی ۵ مگاهرتز را بیابید.</div><div class="sol">$75\cdot\frac{\pi}{180}=\frac{5\pi}{12}$. دوره: $T=\frac{1}{5\times10^{6}}=2\times10^{-7}\ \text{s}=0.2\ \mu\text{s}$.</div></div>
+<h3>۱۰-۳ تقریب تیلور (مک‌لورن)</h3>
+<p>سری توانی یک تابع را می‌توان پس از چند جمله قطع کرد و تقریب خوبی برای $x$ کوچک گرفت. هرچه جمله‌ها بیشتر باشند، تقریب در بازهٔ بزرگ‌تری دقیق می‌ماند.</p>
+<div class="th">$$e^x\approx1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots,\qquad \sin x\approx x,\qquad \ln(1+x)\approx x\quad(|x|\ \text{small})$$</div>
+<div id="m_tay"></div>
+<div class="ex"><div>برای فیلتر نازک با $\mu=0.01\ \text{cm}^{-1}$ و $x=2\ \text{cm}$، کسر عبوری $I/I_0$ را دقیق و تقریبی بیابید.</div><div class="sol">$\mu x=0.02$. دقیق: $e^{-0.02}=0.9802$. تقریب مرتبهٔ اول: $1-0.02=0.98$. خطا حدود $0.02\%$ است؛ پس برای $\mu x$ کوچک می‌توان ساده نوشت $I\approx I_0(1-\mu x)$.</div></div>
+<h3>۱۰-۴ معادلهٔ دیفرانسیل ساده: ریشهٔ قانون واپاشی</h3>
+<p>فرض واپاشی این است که آهنگ کاهش فعالیت با خود فعالیت متناسب است: $\frac{dA}{dt}=-\lambda A$. این یک معادلهٔ دیفرانسیل است (مجهول، یک تابع است). با جداسازی متغیرها حل می‌کنیم:</p>
+<div class="th">$$\frac{dA}{A}=-\lambda\,dt\ \Rightarrow\ \ln A=-\lambda t+C\ \Rightarrow\ A(t)=A_0e^{-\lambda t}$$</div>
+<p>همین روش برای رشد ($\frac{dN}{dt}=kN$ با $k>0$) و برای تضعیف ($\frac{dI}{dx}=-\mu I$) به‌کار می‌رود.</p>
+<div class="ex"><div>فعالیت اولیهٔ $^{99m}$Tc برابر ۴۰۰ MBq با نیمه‌عمر ۶ ساعت است. پس از ۹ ساعت چقدر می‌ماند؟</div><div class="sol">$A=400\cdot2^{-9/6}=400\cdot2^{-1.5}\approx400\times0.3536\approx141\ \text{MBq}$.</div></div>
+<h3>۱۰-۵ مقدار میانگین تابع و مساحت بین دو منحنی</h3>
+<div class="th">$$\bar f=\frac{1}{b-a}\int_a^b f(x)\,dx,\qquad \text{Area}=\int_a^b\big[f(x)-g(x)\big]dx\ \ (f\ge g)$$</div>
+<div class="ex"><div>فعالیت میانگین $A=100e^{-0.2t}$ را در $0\le t\le10$ بیابید و مساحت بین $y=x$ و $y=x^2$ در $[0,1]$ را حساب کنید.</div><div class="sol">$\int_0^{10}100e^{-0.2t}dt=500(1-e^{-2})\approx432.3$ پس $\bar A\approx43.2$. مساحت: $\int_0^1(x-x^2)dx=\frac12-\frac13=\frac16$.</div></div>
+<div class="pr"><b>تمرین‌های فصل ۱۰</b><ol class="exl">
+<li>دامنهٔ $f(x)=\sqrt{4-x^2}$ را بیابید.</li>
+<li>وارون $y=e^{3x}$ را بنویسید.</li>
+<li>مقدار تقریبی $e^{-0.05}$ را با تیلور مرتبهٔ اول بیابید.</li>
+<li>دورهٔ موج سینوسی $3\sin(4\pi t)$ چقدر است؟</li>
+<li>مقدار میانگین $f=x^2$ را روی $[0,3]$ بیابید.</li>
+<li>اگر $\frac{dA}{dt}=-0.1A$ و $A(0)=50$، فعالیت در $t=10$ چقدر است؟</li></ol></div>
+<details><summary>پاسخ تمرین‌های فصل ۱۰</summary><ol class="exl">
+<li>$-2\le x\le2$.</li><li>$y=\frac13\ln x$.</li><li>$0.95$ (مقدار دقیق $0.9512$).</li>
+<li>$f=2$ پس $T=0.5$.</li><li>$\frac13\cdot9=3$.</li><li>$A=50e^{-1}\approx18.4$.</li></ol></details>
+<h2 id="c11">فصل ۱۱: خلاصه فرمول‌های مهم</h2>
+<table>
+<tr><th>موضوع</th><th>فرمول</th></tr>
+<tr><td>شیب خط</td><td>$m=\dfrac{y_2-y_1}{x_2-x_1}$</td></tr>
+<tr><td>ریشه‌های معادلهٔ درجهٔ دوم</td><td>$x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$</td></tr>
+<tr><td>دایره</td><td>$(x-a)^2+(y-b)^2=r^2$</td></tr>
+<tr><td>جمله عمومی دنباله حسابی / هندسی</td><td>$a_n=a_1+(n-1)d\ ;\ \ a_n=ar^{n-1}$</td></tr>
+<tr><td>مجموع سری هندسی نامتناهی</td><td>$S_\infty=\dfrac{a}{1-r}\ (|r|&lt;1)$</td></tr>
+<tr><td>مشتق توان و نمایی</td><td>$(x^n)'=nx^{n-1}\ ;\ \ (e^{kx})'=ke^{kx}$</td></tr>
+<tr><td>قاعده ضرب و زنجیره‌ای</td><td>$(fg)'=f'g+fg'\ ;\ \ [f(g)]'=f'(g)g'$</td></tr>
+<tr><td>قضیه اساسی حساب</td><td>$\int_a^bf\,dx=F(b)-F(a)$</td></tr>
+<tr><td>واپاشی رادیواکتیو</td><td>$A=A_0e^{-\lambda t},\ \ \lambda=\dfrac{\ln2}{T_{1/2}}$</td></tr>
+<tr><td>تضعیف پرتو</td><td>$I=I_0e^{-\mu x},\ \ \text{HVL}=\dfrac{\ln2}{\mu}$</td></tr>
+<tr><td>عکس مجذور فاصله</td><td>$I_1d_1^2=I_2d_2^2$</td></tr>
+</table>
+<p style="text-align:center;color:var(--mut)"><small>منبع پیشنهادی: ریاضیات عمومی و حساب دیفرانسیل و انتگرال (منبع مصوب در سرفصل رشته)</small></p>
+
+<script>
+const C1='var(--ac)',C2='#d9534f',C3='#3c9a5f',C4='#e08a00',E=Math.E;
+function P0(o){
+ const W=o.w||560,H=o.h||320,L=50,R=16,T=16,B=36,N=300;
+ const sx=x=>L+(x-o.x0)/(o.x1-o.x0)*(W-L-R),sy=y=>H-B-(y-o.y0)/(o.y1-o.y0)*(H-T-B);
+ const tx=o.tx||1,ty=o.ty||1;
+ let s=`<svg viewBox="0 0 ${W} ${H}"><defs><clipPath id="k${o.id}"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath></defs>`;
+ for(let x=Math.ceil(o.x0/tx-1e-9)*tx;x<=o.x1+1e-9;x+=tx)s+=`<line class="g" x1="${sx(x)}" x2="${sx(x)}" y1="${T}" y2="${H-B}"/><text class="tk" x="${sx(x)}" y="${H-B+14}" text-anchor="middle">${+x.toFixed(2)}</text>`;
+ for(let y=Math.ceil(o.y0/ty-1e-9)*ty;y<=o.y1+1e-9;y+=ty)s+=`<line class="g" y1="${sy(y)}" y2="${sy(y)}" x1="${L}" x2="${W-R}"/><text class="tk" x="${L-6}" y="${sy(y)+3}" text-anchor="end">${+y.toFixed(2)}</text>`;
+ const ax=(o.x0<=0&&o.x1>=0)?0:o.x0,ay=(o.y0<=0&&o.y1>=0)?0:o.y0;
+ s+=`<line class="ax" x1="${sx(o.x0)}" x2="${sx(o.x1)}" y1="${sy(ay)}" y2="${sy(ay)}"/><line class="ax" y1="${sy(o.y0)}" y2="${sy(o.y1)}" x1="${sx(ax)}" x2="${sx(ax)}"/><g clip-path="url(#k${o.id})">`;
+ (o.areas||[]).forEach(a=>{let d='';const g=a.g||(()=>0);for(let i=0;i<=N;i++){const x=a.a+(a.b-a.a)*i/N;d+=(i?'L':'M')+sx(x)+' '+sy(a.f(x))}for(let i=N;i>=0;i--){const x=a.a+(a.b-a.a)*i/N;d+='L'+sx(x)+' '+sy(g(x))}s+=`<path d="${d}Z" style="fill:${a.c||C1};opacity:.28"/>`});
+ (o.rects||[]).forEach(r=>s+=`<rect x="${sx(r[0])}" y="${sy(r[1]+r[3])}" width="${sx(r[0]+r[2])-sx(r[0])}" height="${sy(r[1])-sy(r[1]+r[3])}" style="fill:${C4};opacity:.3;stroke:${C4}"/>`);
+ (o.curves||[]).forEach(c=>{let d='',pen=false;const a=c.a??o.x0,b=c.b??o.x1;for(let i=0;i<=N;i++){const t=a+(b-a)*i/N,p=c.p?c.p(t):[t,c.f(t)];if(!isFinite(p[0])||!isFinite(p[1])){pen=false;continue}d+=(pen?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1);pen=true}s+=`<path d="${d}" class="cv" style="stroke:${c.c||C1}${c.d?';stroke-dasharray:'+c.d:''}"/>`});
+ (o.segs||[]).forEach(q=>s+=`<line x1="${sx(q[0])}" y1="${sy(q[1])}" x2="${sx(q[2])}" y2="${sy(q[3])}" style="stroke:${q[4]||C2};stroke-width:1.6${q[5]?';stroke-dasharray:'+q[5]:''}"/>`);
+ s+='</g>';
+ (o.pts||[]).forEach(p=>{const c=p[5]||C2;s+=`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="4.5" style="fill:${p[6]?'var(--bg)':c};stroke:${c};stroke-width:2"/>`;if(p[2])s+=`<text class="lb" x="${sx(p[0])+(p[3]||8)}" y="${sy(p[1])+(p[4]||-8)}" style="fill:${c}">${p[2]}</text>`});
+ (o.txt||[]).forEach(t=>s+=`<text class="lb" x="${sx(t[0])}" y="${sy(t[1])}" style="fill:${t[3]||C1}">${t[2]}</text>`);
+ if(o.xl)s+=`<text class="tk" x="${W-R}" y="${H-4}" text-anchor="end">${o.xl}</text>`;
+ if(o.yl)s+=`<text class="tk" x="${L+4}" y="${T+10}">${o.yl}</text>`;
+ document.getElementById(o.id).innerHTML=s+'</svg>'}
+
+function hv(o){const el=document.getElementById(o.id),svg=el.querySelector('svg'),W=o.w||560,H=o.h||320,L=50,R=16,T=16,B=36,fs=(o.curves||[]).filter(c=>c.f);if(!svg||!fs.length)return;
+const sy=y=>H-B-(y-o.y0)/(o.y1-o.y0)*(H-T-B),nf=n=>(+n.toFixed(3)).toString(),g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('pointer-events','none');svg.append(g);svg.style.cursor='crosshair';
+svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*W;if(vx<L||vx>W-R){g.innerHTML='';return}
+const x=o.x0+(vx-L)/(W-L-R)*(o.x1-o.x0);let h=`<line x1="${vx}" x2="${vx}" y1="${T}" y2="${H-B}" style="stroke:var(--hi);stroke-dasharray:3"/>`,ls=[['x = '+nf(x),'var(--fg)']];
+fs.forEach(c=>{if(x<(c.a??o.x0)||x>(c.b??o.x1))return;const y=c.f(x);if(!isFinite(y))return;ls.push(['y = '+nf(y),c.c||C1]);const py=sy(y);if(py>=T&&py<=H-B)h+=`<circle cx="${vx}" cy="${py}" r="4" style="fill:${c.c||C1}"/>`});
+const bx=vx>W/2?vx-104:vx+10;h+=`<rect x="${bx}" y="${T+4}" width="94" height="${8+16*ls.length}" rx="6" style="fill:var(--bg);stroke:var(--bd)"/>`+ls.map((s,i)=>`<text class="lb" x="${bx+6}" y="${T+21+16*i}" style="fill:${s[1]}">${s[0]}</text>`).join('');g.innerHTML=h});
+svg.addEventListener('pointerleave',()=>g.innerHTML='')}
+function P(o){P0(o);hv(o)}
+P({id:'f1',x0:0,x1:5,y0:-1,y1:7,curves:[{f:x=>x*x-5*x+6}],pts:[[2,0,'x=2',-34,-8],[3,0,'x=3',8,-8],[2.5,-0.25,'رأس',10,16,C3]],xl:'x',yl:'y'});
+P({id:'f2',x0:-1,x1:5,y0:-3,y1:10,ty:2,curves:[{f:x=>3*x-1}],pts:[[1,2,'A(1,2)',-60,18],[3,8,'B(3,8)',-60,4]],segs:[[1,2,3,2,C2,'5'],[3,2,3,8,C2,'5']],txt:[[1.6,1.1,'Δx = 2',C2],[3.15,5,'Δy = 6',C2]],xl:'x',yl:'y'});
+P({id:'f3',w:420,h:400,x0:-2,x1:8,y0:-7,y1:3,curves:[{p:t=>[3+4*Math.cos(t),-2+4*Math.sin(t)],a:0,b:2*Math.PI}],pts:[[3,-2,'مرکز (3,-2)',8,18,C2]],segs:[[3,-2,7,-2,C3,'4']],txt:[[5,-1.7,'r = 4',C3]],xl:'x',yl:'y'});
+P({id:'f4',x0:-3,x1:3,y0:-0.5,y1:8,curves:[{f:x=>Math.exp(x)},{f:x=>Math.exp(-x),c:C2}],pts:[[0,1,'(0,1)',8,-8,C3]],txt:[[1.9,6.5,'e^x'],[-2.9,6.5,'e^(-x)',C2]],xl:'x',yl:'y'});
+P({id:'f5',x0:0,x1:10,y0:-3,y1:3.5,curves:[{f:Math.log,a:0.05},{f:Math.log2,c:C2,a:0.05},{f:Math.log10,c:C3,a:0.05}],pts:[[1,0,'(1,0)',8,-8,C4]],txt:[[7,2.5,'log₂',C2],[7,2.0,'ln'],[7,1.0,'log₁₀',C3]],xl:'x',yl:'y'});
+P({id:'f6',x0:0,x1:30,y0:0,y1:1.1,tx:6,ty:0.25,curves:[{f:t=>Math.exp(-Math.LN2/6*t)}],pts:[[6,.5,'نصف',8,-8],[12,.25,'یک‌چهارم',8,-8],[18,.125,'',0,0],[24,.0625,'',0,0]],segs:[[6,0,6,.5,C2,'4'],[12,0,12,.25,C2,'4'],[18,0,18,.125,C2,'4'],[24,0,24,.0625,C2,'4'],[0,.5,6,.5,C2,'4'],[0,.25,12,.25,C2,'4']],xl:'t (ساعت)',yl:'A / A0'});
+P({id:'f7a',w:300,h:260,x0:0,x1:9,y0:0,y1:32,ty:8,pts:[...Array(8)].map((_,i)=>[i+1,5+3*i,'',0,0,C1]),curves:[{f:n=>5+3*(n-1),c:C1,d:'4',a:1,b:8}],xl:'n',yl:'a_n'});
+P({id:'f7b',w:300,h:260,x0:0,x1:9,y0:0,y1:850,ty:200,pts:[...Array(8)].map((_,i)=>[i+1,800*Math.pow(.5,i),'',0,0,C2]),curves:[{f:n=>800*Math.pow(.5,n-1),c:C2,d:'4',a:1,b:8}],xl:'n',yl:'a_n'});
+P({id:'f8',x0:0,x1:4,y0:0,y1:6,curves:[{f:x=>x+2}],pts:[[2,4,'(2,4)',10,-8,C2,true]],segs:[[0,4,2,4,C2,'4'],[2,0,2,4,C2,'4']],xl:'x',yl:'f(x)'});
+P({id:'f9',x0:-1,x1:3,y0:-1,y1:9,curves:[{f:x=>x*x},{f:x=>2*x-1,c:C2},{f:x=>3.5*x-2.5,c:C3,d:'6'}],pts:[[1,1,'(1,1)',-48,16,C2],[2.5,6.25,'',0,0,C3]],txt:[[-0.9,8,'مماس',C2],[-0.9,7,'قاطع',C3]],xl:'x',yl:'y'});
+P({id:'f10',x0:-2.5,x1:2.5,y0:-4,y1:4,curves:[{f:x=>x**3-3*x}],segs:[[-2,2,0,2,C3,'5'],[0,-2,2,-2,C3,'5']],pts:[[-1,2,'بیشینه',-10,-10,C2],[1,-2,'کمینه',10,18,C2]],xl:'x',yl:'f'});
+P({id:'f11',x0:0,x1:20,y0:0,y1:110,tx:2,ty:20,curves:[{f:x=>x*(20-x)}],pts:[[10,100,'x=10, A=100',-40,-12,C2]],xl:'x (cm)',yl:'A (cm²)'});
+P({id:'f12',x0:0,x1:3.3,y0:0,y1:10,tx:.5,ty:2,rects:[...Array(6)].map((_,i)=>[i*.5,0,.5,((i+1)*.5)**2]),curves:[{f:x=>x*x,a:0,b:3.3}],xl:'x',yl:'y'});
+P({id:'f13',x0:0,x1:20,y0:0,y1:110,tx:2,ty:20,areas:[{f:t=>100*Math.exp(-.2*t),a:0,b:20}],curves:[{f:t=>100*Math.exp(-.2*t)}],txt:[[6,40,'مساحت ≈ 500',C2]],xl:'t',yl:'A(t)'});
+P({id:'f14',x0:0,x1:5,y0:0,y1:1.05,ty:.25,curves:[{f:x=>Math.exp(-.693*x)}],pts:[[1,.5,'1 HVL',8,-8],[2,.25,'2 HVL',8,-8],[3,.125,'3 HVL',8,-12]],segs:[[1,0,1,.5,C2,'4'],[2,0,2,.25,C2,'4'],[3,0,3,.125,C2,'4']],xl:'x (cm)',yl:'I / I0'});
+P({id:'f15',x0:0,x1:4,y0:0,y1:4.2,ty:1,tx:.5,curves:[{f:d=>1/(d*d),a:.5}],pts:[[1,1,'I',8,-8],[2,.25,'I/4',8,-8],[3,1/9,'I/9',8,-10]],xl:'d (m)',yl:'I'});
+</script>
+
+<script>
+(function(){
+const nf=(n,d=2)=>(+n.toFixed(d)).toLocaleString('fa-IR',{maximumFractionDigits:d}),r3=v=>Math.round(v*1000)/1000;let LC=0;
+function lab(at,title,S,build,info){const id='L'+(++LC),d=document.createElement('div');d.className='lab';
+d.innerHTML=`<b>🎛 آزمایشگاه تعاملی: ${title}</b><br><small>لغزنده‌ها را حرکت دهید؛ موس را روی نمودار ببرید تا مقدار نقطه‌ها را ببینید.</small>`+S.map(s=>`<label>${s[0]} = <output></output><input type="range" min="${s[1]}" max="${s[2]}" step="${s[3]}" value="${s[4]}"></label>`).join('')+`<div id="${id}"></div><p class="inf"></p>`;
+const a=document.getElementById(at);at.startsWith('m_')?a.append(d):a.closest('figure').after(d);
+const ins=[...d.querySelectorAll('input')],outs=[...d.querySelectorAll('output')],inf=d.querySelector('.inf');
+const up=()=>{const v=ins.map(i=>r3(+i.value));outs.forEach((o,i)=>o.textContent=nf(v[i]));P(Object.assign({id,h:300},build(...v)));inf.textContent=info(...v)};ins.forEach(i=>i.oninput=up);up()}
+lab('f2','خط y = m x + b',[['شیب m',-3,3,.1,1.5],['عرض از مبدأ b',-4,4,.5,1]],(m,b)=>({x0:-5,x1:5,y0:-10,y1:10,ty:5,curves:[{f:x=>m*x+b}],pts:[[0,b,'b',8,-8,C3]],xl:'x',yl:'y'}),(m,b)=>`y = ${nf(m)}x + ${nf(b)} — ${m>0?'خط صعودی':m<0?'خط نزولی':'خط افقی'}`+(m?`؛ برخورد با محور x در ${nf(-b/m)}`:''));
+lab('f1','سهمی y = a x² + b x + c',[['a',-2,2,.5,1],['b',-6,6,.5,-5],['c',-6,8,.5,6]],(a,b,c)=>{const D=b*b-4*a*c,p=[];if(a&&D>=0)[-1,1].forEach(s=>p.push([(-b+s*Math.sqrt(D))/(2*a),0,'',0,0,C2]));if(a)p.push([-b/(2*a),c-b*b/(4*a),'',0,0,C3]);return{x0:-3,x1:7,y0:-10,y1:12,ty:5,curves:[{f:x=>a*x*x+b*x+c}],pts:p,xl:'x',yl:'y'}},(a,b,c)=>{if(!a)return'a = 0: معادلهٔ درجهٔ دوم نیست (خط شده است).';const D=b*b-4*a*c;return`Δ = ${nf(D)} → `+(D>0?`دو ریشه: ${nf((-b-Math.sqrt(D))/(2*a))} و ${nf((-b+Math.sqrt(D))/(2*a))}`:D===0?`ریشهٔ مضاعف: ${nf(-b/(2*a))}`:'بدون ریشهٔ حقیقی')+`؛ رأس در x = ${nf(-b/(2*a))}`});
+lab('f6','واپاشی رادیواکتیو',[['نیمه‌عمر (ساعت)',1,24,1,6],['فعالیت اولیه (MBq)',100,1000,50,400]],(T,A)=>({x0:0,x1:48,y0:0,y1:A*1.05,tx:6,ty:A/4,curves:[{f:t=>A*Math.exp(-Math.LN2/T*t)}],pts:[[T,A/2,'T½',8,-8,C2]],xl:'t (h)',yl:'A (MBq)'}),(T,A)=>`λ = ${nf(Math.LN2/T,3)} بر ساعت؛ میانگین عمر τ = ${nf(T/Math.LN2)} ساعت؛ فعالیت پس از ۲۴ ساعت: ${nf(A*2**(-24/T))} MBq`);
+lab('f9','قاطع و مماس برای f = x²',[['x₀',-2,2,.25,1],['h',.05,2,.05,1.5]],(x0,h)=>{const s=2*x0+h;return{x0:-3,x1:3,y0:-1,y1:9,curves:[{f:x=>x*x},{f:x=>x0*x0+2*x0*(x-x0),c:C2},{f:x=>x0*x0+s*(x-x0),c:C3,d:'6'}],pts:[[x0,x0*x0,'',0,0,C2],[x0+h,(x0+h)**2,'',0,0,C3]],xl:'x',yl:'y'}},(x0,h)=>`شیب قاطع = ${nf(2*x0+h,3)}، شیب مماس (مشتق) = ${nf(2*x0)}؛ با کوچک شدن h قاطع به مماس نزدیک می‌شود.`);
+lab('f12','مجموع ریمان برای x² روی [۰،۳]',[['تعداد مستطیل n',1,60,1,6]],n=>{const w=3/n;return{x0:0,x1:3.3,y0:0,y1:10,tx:.5,ty:2,rects:[...Array(n)].map((_,i)=>[i*w,0,w,((i+1)*w)**2]),curves:[{f:x=>x*x,a:0,b:3.3}],xl:'x',yl:'y'}},n=>{const w=3/n;let s=0;for(let i=1;i<=n;i++)s+=w*(i*w)**2;return`مجموع = ${nf(s,3)}؛ مقدار دقیق انتگرال = ۹؛ خطا = ${nf(s-9,3)}`});
+lab('f7b','مجموع جزئی سری هندسی (a = 1)',[['قدرنسبت r',-.9,.9,.05,.5],['تعداد جمله n',1,30,1,8]],(r,n)=>{const p=[],v=[];let s=0;for(let k=0;k<n;k++){s+=r**k;p.push([k+1,s,'',0,0,C1]);v.push(s)}const Lm=1/(1-r),lo=Math.min(0,...v,Lm)-.3,hi=Math.max(...v,Lm)+.3;return{x0:0,x1:31,y0:lo,y1:hi,tx:5,ty:+((hi-lo)/5).toFixed(1)||1,pts:p,segs:[[0,Lm,31,Lm,C2,'4']],xl:'k',yl:'S_k'}},(r,n)=>{let s=0;for(let k=0;k<n;k++)s+=r**k;return`S_${n} = ${nf(s,4)}؛ حد سری a/(1−r) = ${nf(1/(1-r),4)}`});
+lab('f14','تضعیف پرتو I = I₀ e^(−μx)',[['μ (بر سانتی‌متر)',.05,2,.05,.7],['ضخامت x (cm)',0,10,.5,3]],(m,x)=>({x0:0,x1:10,y0:0,y1:1.05,tx:1,ty:.25,curves:[{f:t=>Math.exp(-m*t)}],pts:[[x,Math.exp(-m*x),'',0,0,C2]],segs:[[x,0,x,Math.exp(-m*x),C2,'4']],xl:'x (cm)',yl:'I / I0'}),(m,x)=>`HVL = ${nf(Math.LN2/m)} cm؛ TVL = ${nf(Math.LN10/m)} cm؛ در ضخامت ${nf(x)} cm حدود ${nf(100*Math.exp(-m*x),1)}٪ پرتو عبور می‌کند.`);
+lab('f15','قانون عکس مجذور فاصله',[['فاصله d (متر)',.5,4,.1,2]],d=>({x0:0,x1:4,y0:0,y1:4.2,tx:.5,ty:1,curves:[{f:t=>1/(t*t),a:.5}],pts:[[d,1/(d*d),'',0,0,C2]],xl:'d (m)',yl:'I'}),d=>`شدت نسبی = ${nf(1/(d*d),3)} (نسبت به فاصلهٔ ۱ متر)؛ فاصله ${nf(d)} برابر ← شدت ${nf(d*d,2)} برابر کمتر.`);
+lab('m_sin','موج سینوسی y = A sin(2π f t + φ)',[['دامنه A',.5,3,.5,1],['بسامد f',.5,3,.5,1],['فاز φ (درجه)',0,360,30,0]],(A,f,p)=>({x0:0,x1:2,y0:-3.2,y1:3.2,tx:.5,ty:1,curves:[{f:t=>A*Math.sin(2*Math.PI*f*t+p*Math.PI/180)}],xl:'t',yl:'y'}),(A,f,p)=>`دورهٔ موج T = 1/f = ${nf(1/f)}؛ بیشینهٔ مقدار = ${nf(A)}؛ فاز = ${nf(p,0)} درجه`);
+lab('m_tay','تقریب تیلور e^x با n جمله',[['درجهٔ n',0,8,1,2]],n=>{const p=x=>{let s=0,t=1;for(let k=0;k<=n;k++){s+=t;t*=x/(k+1)}return s};return{x0:-3,x1:3,y0:-2,y1:12,ty:2,curves:[{f:Math.exp},{f:p,c:C2,d:'6'}],xl:'x',yl:'y'}},n=>{let s=0,t=1;for(let k=0;k<=n;k++){s+=t;t/=(k+1)}return`در x = 1: چندجمله‌ای = ${nf(s,5)} در برابر e ≈ ۲٫۷۱۸۲۸ (خط‌چین نارنجی = تقریب)`});
+})();
+</script>
+
+<script>
+(function(){const d=document.getElementById('m_sgn');if(!d)return;d.className='lab';
+d.innerHTML='<b>🎛 تعیین علامت برای (x−2)(x+2)</b><br><small>لغزنده را حرکت دهید و ببینید حاصل‌ضرب کجا منفی می‌شود.</small><label>x = <output></output><input type="range" min="-4" max="4" step="0.25" value="-3"></label><table><tr><th>x−2</th><th>x+2</th><th>حاصل‌ضرب</th></tr><tr><td></td><td></td><td></td></tr></table><p class="inf"></p>';
+const i=d.querySelector('input'),o=d.querySelector('output'),td=d.querySelectorAll('td'),inf=d.querySelector('.inf'),sg=v=>v>0?'مثبت (+)':v<0?'منفی (−)':'صفر';
+const up=()=>{const x=+i.value,a=x-2,b=x+2;o.textContent=x.toLocaleString('fa-IR');td[0].textContent=sg(a);td[1].textContent=sg(b);td[2].textContent=sg(a*b);inf.textContent=a*b<0?'حاصل‌ضرب منفی است ← x جواب نامعادله است ✓':'حاصل‌ضرب منفی نیست ← x جواب نیست ✗'};i.oninput=up;up()})();
+</script>
+
+<script>
+const $i=id=>document.getElementById(id),fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:2});
+function lab(){const d=+$i('sd').value,h=+$i('sh').value,t=+$i('st').value;$i('ld').textContent=fa(d);$i('lh').textContent=fa(h);$i('lt').textContent=fa(t);$i('out').textContent='آهنگ دوز: '+fa(160/d/d/2**h/2**t)+' µSv/h'}
+['sd','sh','st'].forEach(i=>$i(i).oninput=lab);lab();
+// first option is the correct one
+[['شیب خط گذرنده از (۰،۱) و (۲،۵) چیست؟','۲','۴','۰٫۵','مقدار y دو و مقدار x دو واحد تغییر نمی‌کند: Δy=۴ و Δx=۲.'],
+['لگاریتم طبیعی ab برابر است با:','ln a + ln b','ln a × ln b','ln(a+b)','لگاریتم ضرب را به جمع تبدیل می‌کند.'],
+['پس از ۳ نیمه‌عمر چه کسری از فعالیت می‌ماند؟','یک‌هشتم','یک‌سوم','یک‌ششم','هر نیمه‌عمر، مقدار را نصف می‌کند.'],
+['اگر فاصله از منبع نقطه‌ای سه برابر شود، شدت:','یک‌نهم می‌شود','یک‌سوم می‌شود','نه برابر می‌شود','شدت با مجذور فاصله نسبت وارون دارد.'],
+['مشتق e به توان ‎−2x چیست؟','‎−2 e^(−2x)','e^(−2x)','‎−2x e^(−2x−1)','قاعدهٔ زنجیره‌ای: مشتق توان را هم ضرب کنید.'],
+['مساحت زیر نمودار آهنگ دوز بر حسب زمان یعنی:','دوز کل','بیشینهٔ آهنگ دوز','نیمه‌عمر','انتگرال، مقدار تجمعی است.']
+].forEach(([q,a,b,c,w],n)=>{if(!n)w='تغییر y برابر ۴ و تغییر x برابر ۲ است.';const e=document.createElement('div');e.className='nt q';e.innerHTML=`<p>${fa(n+1)}. ${q}</p><div></div><p aria-live="polite"></p>`;
+[a,b,c].map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).forEach(([,x])=>{const k=document.createElement('button');k.textContent=x;k.dir='auto';k.onclick=()=>{e.querySelectorAll('button').forEach(z=>z.className='');k.className=x===a?'ok':'no';e.lastChild.textContent=x===a?'آفرین! '+w:'دوباره امتحان کنید.'};e.children[1].append(k)});$i('quiz').append(e)});
+addEventListener('scroll',()=>{const h=document.documentElement;$i('bar').style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%'},{passive:true});
+document.querySelectorAll('table').forEach(t=>{const w=document.createElement('div');w.className='tw';t.before(w);w.append(t)});
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+</script>
+
+<dialog id="dg" aria-label="تخته آموزشی"><div id="tools"><button id="bn">گام بعد ◀</button><button id="bp">گام قبل</button><button id="ba">نمایش همه</button><button id="bd">✏️ قلم</button><button id="bc">پاک کردن</button><button id="bx">بستن ✕</button></div>
+<div id="board"><h3 id="ti"></h3><div id="f"></div><div id="why"></div><div id="parts"></div><ol id="stp"></ol><canvas id="cv"></canvas></div></dialog>
+<script>
+const DATA={"slope": ["شیب خط", "m=\\frac{[[0|y_2-y_1]]}{[[1|x_2-x_1]]}", ["تغییر عمودی (Δy)", "تغییر افقی (Δx)"], ["دو نقطهٔ $(1,2)$ و $(3,8)$ را روی محور مشخص کنید.", "تغییر عمودی: $8-2=6$", "تغییر افقی: $3-1=2$", "شیب: $m=6/2=3$"]], "sl": ["معادلهٔ خط", "y=[[0|m]]\\,[[1|x]]+[[2|b]]", ["شیب: تغییر y به ازای یک واحد x", "متغیر مستقل، مثلاً mAs", "عرض از مبدأ: مقدار y در x=0"], ["از خط $y=3x-1$ شروع کنید.", "در $x=0$ داریم $y=-1$.", "یک واحد جلو بروید، سه واحد بالا: $(1,2)$"]], "quad": ["ریشه‌های درجه دوم", "x=\\frac{[[0|-b]]\\pm\\sqrt{[[1|b^2-4ac]]}}{[[2|2a]]}", ["قرینهٔ b", "مبین Δ که تعداد ریشه‌ها را تعیین می‌کند", "دو برابر ضریب x²"], ["معادله: $x^2-5x+6=0$", "$a=1,\\;b=-5,\\;c=6$", "$\\Delta=25-24=1$", "$x=(5\\pm1)/2$ پس $x=3$ یا $x=2$"]], "circ": ["دایره", "(x-[[0|a]])^2+(y-[[1|b]])^2=[[2|r^2]]", ["طول مرکز", "عرض مرکز", "مجذور شعاع"], ["$x^2+y^2-6x+4y-3=0$", "مربع کامل: $(x-3)^2+(y+2)^2=16$", "مرکز $(3,-2)$ و شعاع ۴"]], "log1": ["لگاریتم ضرب", "\\log_a([[0|x]][[1|y]])=\\log_a [[0|x]]+\\log_a [[1|y]]", ["عامل اول", "عامل دوم"], ["$\\log_2(8\\times4)=\\log_2 32=5$", "$\\log_2 8+\\log_2 4=3+2=5$"]], "an": ["جملهٔ عمومی حسابی", "a_n=[[0|a_1]]+([[1|n]]-1)[[2|d]]", ["جملهٔ اول", "شمارهٔ جمله", "قدرنسبت"], ["دنبالهٔ $5,8,11,\\dots$", "تا جملهٔ دهم ۹ گام داریم.", "$a_{10}=5+9\\times3=32$"]], "ginf": ["سری هندسی نامتناهی", "S_\\infty=\\frac{[[0|a]]}{1-[[1|r]]}", ["جملهٔ اول", "نسبت؛ باید قدرمطلقش کمتر از ۱ باشد"], ["$10+5+2.5+\\cdots$", "$a=10,\\;r=1/2$", "$S_\\infty=10/0.5=20$"]], "der": ["تعریف مشتق", "f'(x)=[[0|\\lim_{h\\to0}]]\\frac{[[1|f(x+h)-f(x)]]}{[[2|h]]}", ["فاصله را به صفر میل می‌دهیم", "تغییر تابع", "طول فاصله"], ["برای $f=x^2$ صورت: $(x+h)^2-x^2=2xh+h^2$", "تقسیم بر h: $2x+h$", "حد: $f'(x)=2x$"]], "prod": ["قاعدهٔ ضرب", "(fg)'=[[0|f'g]]+[[1|fg']]", ["مشتق اولی در خود دومی", "خود اولی در مشتق دومی"], ["$y=x^2e^{-x}$", "$f=x^2,\\;g=e^{-x}$", "$f'=2x,\\;g'=-e^{-x}$", "$y'=e^{-x}(2x-x^2)$"]], "chain": ["قاعدهٔ زنجیره‌ای", "[f(g(x))]'=[[0|f'(g(x))]]\\cdot [[1|g'(x)]]", ["مشتق تابع بیرونی", "مشتق تابع درونی"], ["$y=e^{-0.2x^2}$", "درونی: $u=-0.2x^2$، بیرونی: $e^u$", "$u'=-0.4x$", "$y'=-0.4x\\,e^{-0.2x^2}$"]], "ftc": ["قضیهٔ اساسی حساب", "\\int_{[[0|a]]}^{[[1|b]]}[[2|f(x)]]\\,dx=[[3|F(b)-F(a)]]", ["کران پایین", "کران بالا", "تابع آهنگ", "تفاضل پادمشتق در دو کران"], ["$\\int_0^2 3x^2dx$", "پادمشتق: $F=x^3$", "$F(2)-F(0)=8$"]], "parts": ["جزء‌به‌جزء", "\\int [[0|u]]\\,[[1|dv]]=uv-\\int v\\,du", ["بخشی که از آن مشتق می‌گیریم", "بخشی که از آن انتگرال می‌گیریم"], ["$\\int xe^xdx$", "$u=x,\\;dv=e^xdx$", "$du=dx,\\;v=e^x$", "$xe^x-e^x+C$"]], "N": ["واپاشی", "[[0|N(t)]]=[[1|N_0]]\\,e^{-[[2|\\lambda]] [[3|t]]}", ["هسته‌های باقی‌مانده", "تعداد اولیه", "ثابت واپاشی", "زمان"], ["$T_{1/2}=6$ ساعت", "$\\lambda=0.693/6=0.1155\\,h^{-1}$", "پس از ۱۲ ساعت: $N=N_0/4$"]], "half": ["فرمول نیمه‌عمر", "A=[[0|A_0]]\\left(\\frac12\\right)^{[[1|t/T_{1/2}]]}", ["فعالیت اولیه", "تعداد نیمه‌عمرهای سپری‌شده"], ["$A_0=600$ MBq و $t=24$ ساعت", "تعداد نیمه‌عمر: $24/6=4$", "$A=600/16=37.5$ MBq"]], "eff": ["نیمه‌عمر مؤثر", "\\frac1{[[0|T_{eff}]]}=\\frac1{[[1|T_{phys}]]}+\\frac1{[[2|T_{bio}]]}", ["نیمه‌عمر مؤثر", "افت فیزیکی", "دفع زیستی"], ["فیزیکی ۶ و زیستی ۲۴ ساعت", "$1/6+1/24=5/24$", "$T_{eff}=4.8$ ساعت"]], "att": ["تضعیف پرتو", "[[0|I]]=[[1|I_0]]\\,e^{-[[2|\\mu]] [[3|x]]}", ["شدت خروجی", "شدت ورودی", "ضریب تضعیف خطی", "ضخامت ماده"], ["$\\mu=0.693\\,cm^{-1}$ و $x=3$ cm", "توان: $-\\mu x=-2.079$", "$I/I_0=1/8$"]], "hvl": ["لایهٔ نیم‌کاهنده", "\\text{HVL}=\\frac{[[0|\\ln2]]}{[[1|\\mu]]}", ["حاصل شرط نصف شدن", "ضریب تضعیف"], ["شرط: $e^{-\\mu x}=1/2$", "لگاریتم: $-\\mu x=-\\ln2$", "$x=\\ln2/\\mu$"]], "inv": ["عکس مجذور فاصله", "[[0|I_1 d_1^2]]=[[1|I_2 d_2^2]]", ["وضعیت اول", "وضعیت دوم"], ["شدت ۱۰۰ در ۱ متر", "فاصله ۳ متر می‌شود.", "$I_2=100/9\\approx11.1$"]], "kvp": ["اثر kVp و mAs", "D\\propto\\frac{[[0|mAs]]\\cdot [[1|kVp^2]]}{[[2|d^2]]}", ["جریان در زمان؛ نسبت مستقیم", "ولتاژ؛ تقریباً مجذوری", "فاصله؛ نسبت وارون مجذوری"], ["mAs دو برابر: دوز دو برابر", "kVp از ۷۰ به ۸۰: حدود ۱٫۳۱ برابر", "فاصله دو برابر: دوز یک‌چهارم"]]};
+const q=id=>document.getElementById(id),cv=q('cv'),cx=cv.getContext('2d');let cur,n=0,draw=false;
+function fit(){document.querySelectorAll('mjx-container[display="true"]').forEach(c=>{c.style.fontSize='';const m=c.querySelector('mjx-math');if(!m||!c.clientWidth)return;const room=c.clientWidth-(c.querySelector('mjx-labels')?90:8),w=m.getBoundingClientRect().width;if(w>room)c.style.fontSize=Math.max(.55,room/w)*100+'%'})}
+addEventListener('load',()=>window.MathJax?.startup?.promise?.then(fit));addEventListener('resize',()=>window.MathJax?.startup&&fit());
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',fit));
+const tp=el=>window.MathJax?.typesetPromise?MathJax.typesetPromise([el]):Promise.resolve();
+function size(){const b=q('board'),old=cv.width?cx.getImageData(0,0,cv.width,cv.height):null;if(cv.width===b.clientWidth&&cv.height>=b.scrollHeight)return;cv.width=b.clientWidth;cv.height=b.scrollHeight;if(old)cx.putImageData(old,0,0)}
+function hi(i){document.querySelectorAll('#dg .p,#parts button').forEach(e=>e.classList.toggle('on',e.classList.contains('p'+i)));q('why').textContent=cur[2][i]}
+function steps(){[...q('stp').children].forEach((li,i)=>li.style.visibility=i<n?'visible':'hidden')}
+document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{cur=DATA[b.dataset.k];n=0;q('ti').textContent=cur[0];
+q('f').textContent='$$'+cur[1].replace(/\[\[(\d)\|(.*?)\]\]/g,'\\class{p p$1}{$2}')+'$$';
+q('why').textContent='روی هر بخش فرمول یا دکمه‌ها بزنید.';
+q('parts').innerHTML=cur[2].map((t,i)=>`<button class="p${i}" data-i="${i}">بخش ${(i+1).toLocaleString('fa')}</button>`).join('');
+q('stp').innerHTML=cur[3].map(t=>`<li>${t}</li>`).join('');steps();q('dg').showModal();cx.clearRect(0,0,cv.width,cv.height);tp(q('board')).then(size)});
+function pick(e){if(draw)return;const t=e.target.closest('.p,[data-i]');if(!t)return;const m=t.getAttribute('class').match(/\bp(\d)\b/);if(m)hi(+m[1])}
+q('board').addEventListener('pointerover',pick);q('board').addEventListener('click',pick);
+q('bn').onclick=()=>{n=Math.min(n+1,cur[3].length);steps()};q('bp').onclick=()=>{n=Math.max(n-1,0);steps()};q('ba').onclick=()=>{n=cur[3].length;steps()};
+q('bd').onclick=()=>{draw=!draw;size();cv.classList.toggle('on',draw);q('bd').classList.toggle('on',draw)};
+q('bc').onclick=()=>cx.clearRect(0,0,cv.width,cv.height);q('bx').onclick=()=>q('dg').close();
+let down=false;cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);cx.beginPath();cx.moveTo(e.offsetX,e.offsetY)};
+cv.onpointermove=e=>{if(!down)return;cx.strokeStyle='#e0453a';cx.lineWidth=3;cx.lineCap='round';cx.lineTo(e.offsetX,e.offsetY);cx.stroke()};cv.onpointerup=cv.onpointercancel=()=>down=false;
+</script>
+
+<script>
+(function(){
+ const body=document.body, root=document.querySelector('body'), toc=document.getElementById('toc');
+ const sizeKey='radiologyMathFontSize'; let fs=Number(localStorage.getItem(sizeKey))||17;
+ function setSize(){root.style.fontSize=fs+'px';}
+ document.getElementById('fontUp').addEventListener('click',()=>{fs=Math.min(22,fs+1);setSize();localStorage.setItem(sizeKey,fs)});
+ document.getElementById('fontDown').addEventListener('click',()=>{fs=Math.max(14,fs-1);setSize();localStorage.setItem(sizeKey,fs)});
+ setSize();
+ const themeBtn=document.getElementById('themeToggle');
+ if(localStorage.getItem('radiologyMathTheme')==='night')body.classList.add('night');
+ function themeLabel(){themeBtn.textContent=body.classList.contains('night')?'حالت روز':'حالت شب'}
+ themeLabel();
+ themeBtn.addEventListener('click',()=>{body.classList.toggle('night');localStorage.setItem('radiologyMathTheme',body.classList.contains('night')?'night':'day');themeLabel()});
+ const toggle=document.getElementById('tocToggle');
+ toggle.addEventListener('click',()=>{const collapsed=toc.classList.toggle('collapsed');toggle.textContent=collapsed?'نمایش فهرست':'جمع‌کردن فهرست';toggle.setAttribute('aria-expanded',String(!collapsed))});
+ const search=document.getElementById('bookSearch'), status=document.getElementById('searchStatus');
+ let hits=[];
+ function clearHits(){document.querySelectorAll('mark.search-hit').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));hits=[]}
+ function runSearch(){
+   clearHits(); const q=search.value.trim(); if(!q){status.textContent='';return}
+   const walker=document.createTreeWalker(document.querySelector('body'),NodeFilter.SHOW_TEXT,{acceptNode(n){
+     if(!n.nodeValue.trim()||n.parentElement.closest('script,style,button,input,svg,math, mjx-container,nav#toc,#readerbar,dialog'))return NodeFilter.FILTER_REJECT;
+     return NodeFilter.FILTER_ACCEPT;
+   }});
+   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+   const needle=q.toLocaleLowerCase('fa');
+   nodes.forEach(n=>{const val=n.nodeValue,low=val.toLocaleLowerCase('fa'),at=low.indexOf(needle);if(at<0)return;
+     const frag=document.createDocumentFragment();frag.append(document.createTextNode(val.slice(0,at)));
+     const mark=document.createElement('mark');mark.className='search-hit';mark.textContent=val.slice(at,at+q.length);frag.append(mark,document.createTextNode(val.slice(at+q.length)));n.replaceWith(frag);hits.push(mark);
+   });
+   status.textContent=hits.length?hits.length.toLocaleString('fa-IR')+' مورد پیدا شد':'موردی پیدا نشد';
+   if(hits[0])hits[0].scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ search.addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();if(e.key==='Escape'){search.value='';clearHits();status.textContent=''}});
+ search.addEventListener('search',()=>{if(!search.value){clearHits();status.textContent=''}});
+ document.querySelectorAll('#toc a').forEach(a=>a.addEventListener('click',()=>{toc.classList.add('collapsed');toggle.textContent='نمایش فهرست';toggle.setAttribute('aria-expanded','false')}));
+})();
+</script>
+
+</body>
+</html>
